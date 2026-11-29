@@ -136,14 +136,14 @@ jobs:
         # 資源エネルギー庁 電力調査統計（ep002）の年度単位 XLSX から 12 系列を抽出。
         # 発電 8 + 需要 3 + 派生 1（meti-renewables-share）。約 2 ヶ月遅延で公表される。
         # バックフィル時は FY2016〜最新年度の 10 年度分（= 20 XLSX ≒ 60 MB）を走査。
-        # 通常モードは最新年度の XLSX 更新のみを確認（数 MB）。
-        # Phase 2-A Day 4 でメインループ有効化。現在は --dry-run 相当の空振り実装で CI 無害。
+        # 通常モードは最新 2 年度の XLSX だけをダウンロードし、全年度を raw から読み直す（2026-11-29。
+        # パーサを直した日の次の nightly で過去の年度の値も入れ替わる。読み直しは 5〜6 分）。
         run: |
           if [ "${{ inputs.backfill }}" = "true" ]; then
             echo "backfill mode: fetching FY2016 onwards"
             python scripts/fetch_enecho_power.py --backfill
           else
-            echo "normal mode: fetching latest fiscal year only"
+            echo "normal mode: downloading latest 2 fiscal years, re-parsing all"
             python scripts/fetch_enecho_power.py
           fi
         continue-on-error: true
