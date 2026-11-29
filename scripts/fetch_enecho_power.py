@@ -731,6 +731,139 @@ def _extract_monthly_values(
 
 
 _SHEET_NAME_PATTERN = re.compile(r"^(\d{4})\.(\d{1,2})$")
+# 2026-11-29: FY2016・FY2017 のファイル（3-1-H28.xlsx など）は月次シートの名前も和暦（`H28.4`〜`H30.3`）。
+# これまで `^\d{4}\.` だけを拾っていたため、この 2 年度は 1 か月も読まれていなかった。
+_SHEET_NAME_HEISEI_PATTERN = re.compile(r"^H(\d{2})\.(\d{1,2})$")
+
+
+def _sheet_year_month(sheet_name: str) -> Optional[tuple[int, int]]:
+    """月次シート名（`2024.4` / `H28.4`）から (西暦年, 月) を返す。月次シートでなければ None。"""
+    m = _SHEET_NAME_PATTERN.match(sheet_name)
+    if m:
+        year, month = int(m.group(1)), int(m.group(2))
+    else:
+        m = _SHEET_NAME_HEISEI_PATTERN.match(sheet_name)
+        if not m:
+            return None
+        year, month = 1988 + int(m.group(1)), int(m.group(2))
+    if not (1 <= month <= 12):
+        return None
+    return year, month
+
+
+def _norm_label(v) -> str:
+    """見出し・ラベルの比較用: 半角・全角の空白と改行を除く（'合\u3000計' / '合  計' / 'その他需要\n（自由料金）'）。"""
+    return re.sub(r"[\s\u3000]+", "", str(v)) if v is not None else ""
+
+
+def _header_rows(ws, n: int = 8) -> list[tuple]:
+    return list(ws.iter_rows(min_row=1, max_row=n, values_only=True))
+
+
+def _generation_columns(ws) -> Optional[dict[str, int]]:
+    """発電実績シートの見出し（上から 8 行）から、各系列の列（0-based）を決める。
+
+    2026-11-29: 列の位置は年度で 3 通りある（実ファイルで確認）。固定の列 + 合計行の数値開始位置
+    だけで読むと、FY2021 以前は 2 列ずれた値（火力計の列に風力など）を、FY2022 は総計の列に空を読んでいた。
+      FY2016〜2021: 水力発電所 c6・計 c25（「配電事業者」「特定卸供給事業者」の列が無い）
+      FY2022:       水力発電所 c8・計 c27（2022-04 に 2 列が加わった）
+      FY2023〜:     水力発電所 c8・計 c28（新エネルギー等に「蓄電池」が加わった）
+    返り値の "_base" は合計行の最初の数値が来るはずの列（水力 一般）。
+    """
+    rows = _header_rows(ws)
+    top = next((r for r in rows if r and any(_norm_label(x) == "水力発電所" for x in r)), None)
+    sub = next((r for r in rows if r and any(_norm_label(x) == "太陽光" for x in r)), None)
+    if top is None or sub is None:
+        return None
+    top_l = [_norm_label(x) for x in top]
+    sub_l = [_norm_label(x) for x in sub] + [""] * max(0, len(top) - len(sub))
+
+    def first(labels: list[str], name: str, start: int = 0) -> Optional[int]:
+        return next((j for j in range(start, len(labels)) if labels[j] == name), None)
+
+    hydro = first(top_l, "水力発電所")
+    thermal = first(top_l, "火力発電所")
+    nuclear = first(top_l, "原子力発電所")
+    totals = [j for j, x in enumerate(top_l) if x == "計"]
+    if None in (hydro, thermal, nuclear) or not totals:
+        return None
+    cols = {
+        "_base": hydro,
+        "meti-gen-hydro": first(sub_l, "計", hydro),
+        "meti-gen-thermal": first(sub_l, "計", thermal),
+        "meti-gen-nuclear": nuclear,
+        "meti-gen-wind": first(sub_l, "風力"),
+        "meti-gen-solar": first(sub_l, "太陽光"),
+        "meti-gen-geothermal": first(sub_l, "地熱"),
+        "meti-gen-biomass": first(sub_l, "バイオマス"),
+        "meti-gen-total": totals[-1],
+    }
+    if any(v is None for v in cols.values()):
+        return None
+    # 並びの検査（見出しの読み違いで別の列を拾わないため）: 水力計 < 火力 < 火力計 < 原子力 < 風力 < 太陽光 < 地熱 < バイオマス < 計
+    order = [cols["meti-gen-hydro"], thermal, cols["meti-gen-thermal"], nuclear, cols["meti-gen-wind"],
+             cols["meti-gen-solar"], cols["meti-gen-geothermal"], cols["meti-gen-biomass"], cols["meti-gen-total"]]
+    if order != sorted(order) or len(set(order)) != len(order):
+        return None
+    return cols
+
+
+def _find_unlabeled_total_row(ws, total_col: int, *, max_rows: int = 2500) -> Optional[int]:
+    """ラベルの無い合計行（0-based の行 index）を探す。見つからなければ None。
+
+    2026-11-29: FY2016 の発電の 4・5 月（H28.4 の 711 行目・H28.5 の 723 行目）は、合計行の A 列が空。
+    事業者の行（A 列に名前）が終わった直後の、A 列が空で「計」の列に数値がある行を候補にし、
+    その値が事業者の行の「計」の合計と一致する（差が 1 千 kWh 以下）ときだけ合計行とみなす。
+    """
+    company_sum = 0.0
+    n_company = 0
+    for r_idx, row in enumerate(ws.iter_rows(min_row=1, max_row=max_rows, values_only=True)):
+        if r_idx < 3 or not row:
+            continue
+        name = _norm_label(row[0]) if len(row) > 0 else ""
+        v = _cell_to_float(row[total_col]) if total_col < len(row) else None
+        if name:
+            if v is not None:
+                company_sum += v
+                n_company += 1
+            continue
+        if v is None or n_company == 0:
+            continue
+        return r_idx if abs(v - company_sum) <= 1.0 else None
+    return None
+
+
+def _demand_columns(ws) -> Optional[dict[str, int]]:
+    """電力需要シートの見出しから、みなし小売合計行の列（0-based）を決める。
+
+    2026-11-29: FY2021 以前は「配電事業者」「特定卸供給事業者」の 2 列が無く、数値の列が FY2022 以降より
+    2 列左にある（その他需要 c6 / c8）。固定の列で読んでいたため、FY2018〜2021 の電灯には
+    「特定需要計＋最終保障供給」、電力には「経過措置の電灯＋離島供給」が入っていた。需要合計も 2 列左（c11 / c13）。
+    電灯 = その他需要（自由料金）の低圧 電灯 + 特定需要（経過措置料金）の電灯、電力も同じ（どちらも低圧）。
+    """
+    rows = _header_rows(ws)
+    top = next((r for r in rows if r and any(_norm_label(x).startswith("その他需要") for x in r)), None)
+    if top is None:
+        return None
+    top_l = [_norm_label(x) for x in top]
+    free = next(j for j, x in enumerate(top_l) if x.startswith("その他需要"))
+    regulated = next((j for j, x in enumerate(top_l) if x.startswith("特定需要")), None)
+    if regulated != free + 6:
+        return None
+    # 見出しの検査: 低圧の電灯・電力（free+4, +5）と経過措置の電灯・電力（regulated+1, +2）
+    def label_at(col: int) -> set[str]:
+        return {_norm_label(r[col]) for r in rows if r and col < len(r) and r[col] is not None}
+    if not ({"電灯"} <= label_at(free + 4) and {"電力"} <= label_at(free + 5)
+            and {"電灯"} <= label_at(regulated + 1) and {"電力"} <= label_at(regulated + 2)):
+        return None
+    return {
+        "_base": free,                     # みなし小売合計行の最初の数値（その他需要計）
+        "lights_free": free + 4,
+        "power_free": free + 5,
+        "lights_regulated": regulated + 1,
+        "power_regulated": regulated + 2,
+        "grand_total": free + 5,           # 需要合計の値行（FY2022〜 c13 / FY2021 以前 c11）
+    }
 
 
 def _find_summary_row_by_label(
@@ -742,7 +875,8 @@ def _find_summary_row_by_label(
     labels の文字列は strip 済みで完全一致 or 含有判定。METI XLSX では
     '合計' / '合  計'（全角スペース 2 個）/ '需要合計' 等のバリアントがある。
     """
-    normalized_labels = [lbl.strip() for lbl in labels]
+    # 2026-11-29: 空白を除いて比べる（FY2016 の発電は '合\u3000計'。strip だけでは一致しなかった）
+    normalized_labels = [_norm_label(lbl) for lbl in labels]
     for r_idx, row in enumerate(
         ws.iter_rows(min_row=1, max_row=max_rows, max_col=max_cols, values_only=True)
     ):
@@ -752,7 +886,7 @@ def _find_summary_row_by_label(
             v = row[c]
             if v is None:
                 continue
-            s = str(v).strip()
+            s = _norm_label(v)
             if not s:
                 continue
             for lbl in normalized_labels:
@@ -805,31 +939,34 @@ def parse_generation_sheet(
 
     # 発電シートの合計行ラベル候補
     total_labels = ["合計", "合  計", "総計"]
-    # 列 index（0-based）: 合計行からこの列を取る
-    col_map = {
-        "meti-gen-hydro":      10,  # 水力計
-        "meti-gen-thermal":    18,  # 火力計
-        "meti-gen-nuclear":    19,  # 原子力
-        "meti-gen-wind":       20,  # 風力
-        "meti-gen-solar":      21,  # 太陽光
-        "meti-gen-geothermal": 22,  # 地熱
-        "meti-gen-biomass":    23,  # バイオマス
-        "meti-gen-total":      28,  # 総計
-    }
+    # 列 index（0-based）はシートごとに見出しから決める（_generation_columns。2026-11-29）。
+    # FY2023〜 の例: c10 = 水力計、c18 = 火力計、c19 = 原子力、c20 = 風力、c21 = 太陽光、c22 = 地熱、
+    # c23 = バイオマス、c28 = 総計
 
     rows: list[dict] = []
     months_found = 0
     for sheet_name in wb.sheetnames:
-        m = _SHEET_NAME_PATTERN.match(sheet_name)
-        if not m:
+        ym = _sheet_year_month(sheet_name)
+        if ym is None:
             continue
-        year = int(m.group(1))
-        month = int(m.group(2))
-        if not (1 <= month <= 12):
-            continue
+        year, month = ym
 
         ws = wb[sheet_name]
+        col_map = _generation_columns(ws)
+        if col_map is None:
+            logger.error(
+                "FY%d sheet='%s': 見出しから電源の列が決まらない — 構造変更の疑い、skip", fiscal_year, sheet_name,
+            )
+            continue
+        base = col_map.pop("_base")
         summary_row = _find_summary_row_by_label(ws, total_labels, max_rows=2500)
+        if summary_row is None:
+            summary_row = _find_unlabeled_total_row(ws, col_map["meti-gen-total"])
+            if summary_row is not None:
+                logger.warning(
+                    "FY%d sheet='%s': ラベルの無い合計行 r%d を使う（事業者の行の合計と一致）",
+                    fiscal_year, sheet_name, summary_row,
+                )
         if summary_row is None:
             logger.warning(
                 "FY%d sheet='%s': 合計行が見つからず skip", fiscal_year, sheet_name,
@@ -840,16 +977,17 @@ def parse_generation_sheet(
         # 2026-09-06: FY2026 の 5 月シートで **合計行だけが 1 列右にずれていた**（c1 にも '合計'、数値が
         # c9 から。ヘッダ行・事業者行はずれていない）。固定列で読むと総計 15.977 GWh・原子力 36,897 GWh
         # のような列取り違えのゴミが着地した（nightly 2026-09-06 で実害）。合計行の最初の数値セル位置
-        # （期待 c8 = 水力 一般）から列 offset を決めて col_map に足す。0〜2 列以外は構造変更とみなし skip。
+        # （期待 = 見出しの水力 一般の列。FY2022〜 c8、FY2021 以前 c6）から列 offset を決めて col_map に足す。
+        # 0〜2 列以外は構造変更とみなし skip。
         first_num = next(
             (c for c in range(0, 40) if _cell_to_float(_cell_at(ws, summary_row, c)) is not None),
             None,
         )
-        offset = (first_num - 8) if first_num is not None else None
+        offset = (first_num - base) if first_num is not None else None
         if offset is None or not (0 <= offset <= 2):
             logger.error(
-                "FY%d sheet='%s': 合計行 r%d の数値開始列が c%s（期待 c8〜c10）— 構造変更の疑い、skip",
-                fiscal_year, sheet_name, summary_row, first_num,
+                "FY%d sheet='%s': 合計行 r%d の数値開始列が c%s（期待 c%d〜c%d）— 構造変更の疑い、skip",
+                fiscal_year, sheet_name, summary_row, first_num, base, base + 2,
             )
             continue
         if offset:
@@ -932,15 +1070,19 @@ def parse_demand_sheet(
     rows: list[dict] = []
     months_found = 0
     for sheet_name in wb.sheetnames:
-        m = _SHEET_NAME_PATTERN.match(sheet_name)
-        if not m:
+        ym = _sheet_year_month(sheet_name)
+        if ym is None:
             continue
-        year = int(m.group(1))
-        month = int(m.group(2))
-        if not (1 <= month <= 12):
-            continue
+        year, month = ym
 
         ws = wb[sheet_name]
+        cols = _demand_columns(ws)
+        if cols is None:
+            logger.error(
+                "FY%d sheet='%s': 見出しから需要の列が決まらない — 構造変更の疑い、skip（月ごと書かない）",
+                fiscal_year, sheet_name,
+            )
+            continue
         # みなし小売合計（ブロック 1 の小計、上の方にある）
         minashi_row = _find_summary_row_by_label(ws, minashi_total_labels, max_rows=200)
         # 真の需要合計（ファイル最下部付近）
@@ -951,19 +1093,19 @@ def parse_demand_sheet(
         vals: dict[str, float] = {}
 
         # 2026-09-07: 発電側（#47、5 月シートの合計行ずれ）と同型の防御を需要側にも入れる。
-        # 合計行の最初の数値セル位置から列 offset を検出し（みなし小売合計行は c8、需要合計の値行は
-        # c13 が期待位置。0〜2 列以外は構造変更とみなし skip）、最後に想定枠ゲートで列取り違えを
-        # 着地させない。
+        # 合計行の最初の数値セル位置から列 offset を検出し（期待位置は見出しから決めた列: みなし小売合計行は
+        # FY2022〜 c8・FY2021 以前 c6、需要合計の値行は c13・c11。0〜2 列以外は構造変更とみなし skip）、
+        # 最後に想定枠ゲートで列取り違えを着地させない。
         if minashi_row is not None:
             first_num = next(
                 (c for c in range(0, 40) if _cell_to_float(_cell_at(ws, minashi_row, c)) is not None),
                 None,
             )
-            m_off = (first_num - 8) if first_num is not None else None
+            m_off = (first_num - cols["_base"]) if first_num is not None else None
             if m_off is None or not (0 <= m_off <= 2):
                 logger.error(
-                    "FY%d sheet='%s': みなし小売合計行 r%d の数値開始列が c%s（期待 c8〜c10）— 構造変更の疑い、skip",
-                    fiscal_year, sheet_name, minashi_row, first_num,
+                    "FY%d sheet='%s': みなし小売合計行 r%d の数値開始列が c%s（期待 c%d〜c%d）— 構造変更の疑い、skip",
+                    fiscal_year, sheet_name, minashi_row, first_num, cols["_base"], cols["_base"] + 2,
                 )
             else:
                 if m_off:
@@ -971,14 +1113,14 @@ def parse_demand_sheet(
                         "FY%d sheet='%s': みなし小売合計行の数値開始列が c%d → 列 offset +%d を適用",
                         fiscal_year, sheet_name, first_num, m_off,
                     )
-                # c12（電灯・自由）+ c15（電灯・経過措置）
-                lights = _to_gwh(_cell_at(ws, minashi_row, 12 + m_off))
-                lights_extra = _to_gwh(_cell_at(ws, minashi_row, 15 + m_off))
+                # 低圧の電灯（自由料金。FY2022〜 c12）+ 電灯（経過措置料金。c15）
+                lights = _to_gwh(_cell_at(ws, minashi_row, cols["lights_free"] + m_off))
+                lights_extra = _to_gwh(_cell_at(ws, minashi_row, cols["lights_regulated"] + m_off))
                 if lights is not None or lights_extra is not None:
                     vals["meti-demand-lights"] = round((lights or 0) + (lights_extra or 0), 3)
-                # c13（電力・自由）+ c16（電力・経過措置）
-                power = _to_gwh(_cell_at(ws, minashi_row, 13 + m_off))
-                power_extra = _to_gwh(_cell_at(ws, minashi_row, 16 + m_off))
+                # 低圧の電力（自由料金。c13）+ 電力（経過措置料金。c16）
+                power = _to_gwh(_cell_at(ws, minashi_row, cols["power_free"] + m_off))
+                power_extra = _to_gwh(_cell_at(ws, minashi_row, cols["power_regulated"] + m_off))
                 if power is not None or power_extra is not None:
                     vals["meti-demand-power"] = round((power or 0) + (power_extra or 0), 3)
 
@@ -992,11 +1134,11 @@ def parse_demand_sheet(
                 )
                 if first_num is None:
                     continue
-                g_off = first_num - 13
+                g_off = first_num - cols["grand_total"]
                 if not (0 <= g_off <= 2):
                     logger.error(
-                        "FY%d sheet='%s': 需要合計の値行 r%d の数値開始列が c%d（期待 c13〜c15）— 構造変更の疑い、skip",
-                        fiscal_year, sheet_name, r_try, first_num,
+                        "FY%d sheet='%s': 需要合計の値行 r%d の数値開始列が c%d（期待 c%d〜c%d）— 構造変更の疑い、skip",
+                        fiscal_year, sheet_name, r_try, first_num, cols["grand_total"], cols["grand_total"] + 2,
                     )
                     break
                 if g_off:
@@ -1004,7 +1146,7 @@ def parse_demand_sheet(
                         "FY%d sheet='%s': 需要合計の値行の数値開始列が c%d → 列 offset +%d を適用",
                         fiscal_year, sheet_name, first_num, g_off,
                     )
-                total_v = _to_gwh(_cell_at(ws, r_try, 13 + g_off))
+                total_v = _to_gwh(_cell_at(ws, r_try, cols["grand_total"] + g_off))
                 if total_v is not None:
                     vals["meti-demand-total"] = total_v
                 break
@@ -1270,7 +1412,11 @@ def fetch_all_months(
         最後に meti-renewables-share を全 CSV から再計算して追記。
 
     backfill=True:  min_fiscal_year（デフォルト 2016）以降の全年度を走査
-    backfill=False: 最新 2 年度のみ走査（通常モード、data は常に最新に追従）
+    backfill=False: 同じく全年度を走査する（2026-11-29 から）。ダウンロードするのは最新 2 年度だけで、
+                    それより前の年度は raw（git 追跡）を読み直すだけ。パーサを直したら次の nightly で
+                    過去の年度も読み直され、古い誤った値が残らない（以前は最新 2 年度だけを読んでいたため、
+                    2026-04 の初回取り込みの列ずれの値が FY2018〜2021 に 7 か月残っていた）。
+                    raw が無い年度はダウンロードする。
     since_ym:       "YYYY-MM" を指定すると、その YM 以降のデータのみを追記対象とする
 
     Returns:
@@ -1298,12 +1444,11 @@ def fetch_all_months(
     uniq_fys = sorted({lk["fiscal_year"] for lk in all_links}, reverse=True)
     refresh_fys = set(uniq_fys[:2])
 
-    # 通常モードは最新 2 年度のみ（fiscal year 単位で降順 2 件）
+    # 通常モードも全年度を読む（ダウンロードは最新 2 年度だけ。上の docstring）
     if not backfill:
-        keep_fys = refresh_fys
-        links = [lk for lk in all_links if lk["fiscal_year"] in keep_fys]
-        logger.info("normal mode: keeping latest 2 fiscal years %s (was %d candidates)",
-                    sorted(keep_fys), len(all_links))
+        links = all_links
+        logger.info("normal mode: re-parsing all %d candidates from FY%d (download only FY%s)",
+                    len(links), min_fy, sorted(refresh_fys))
     else:
         links = all_links
         logger.info("backfill mode: all %d candidates from FY%d", len(links), min_fy)

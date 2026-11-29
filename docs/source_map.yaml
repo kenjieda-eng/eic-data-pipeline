@@ -1413,7 +1413,7 @@ sources:
         name: "総発電電力量（月次）"
         domain: power
         unit: "GWh"
-        backfill_start: "2012-01"
+        backfill_start: "2016-04"
         aggregation: monthly_sum
         notes: "発電端ベース。一般送配電＋発電事業者の月合計"
         depends_on: null
@@ -1421,7 +1421,7 @@ sources:
         name: "火力発電電力量（月次）"
         domain: power
         unit: "GWh"
-        backfill_start: "2012-01"
+        backfill_start: "2016-04"
         aggregation: monthly_sum
         notes: "LNG・石炭・石油などの合計"
         depends_on: null
@@ -1429,7 +1429,7 @@ sources:
         name: "水力発電電力量（月次）"
         domain: power
         unit: "GWh"
-        backfill_start: "2012-01"
+        backfill_start: "2016-04"
         aggregation: monthly_sum
         notes: "一般水力＋揚水水力"
         depends_on: null
@@ -1437,7 +1437,7 @@ sources:
         name: "原子力発電電力量（月次）"
         domain: power
         unit: "GWh"
-        backfill_start: "2012-01"
+        backfill_start: "2016-04"
         aggregation: monthly_sum
         notes: "再稼働状況と強く相関"
         depends_on: null
@@ -1445,7 +1445,7 @@ sources:
         name: "太陽光発電電力量（月次）"
         domain: power
         unit: "GWh"
-        backfill_start: "2012-01"
+        backfill_start: "2016-04"
         aggregation: monthly_sum
         notes: "FIT/FIP 対象＋非対象"
         depends_on: null
@@ -1453,7 +1453,7 @@ sources:
         name: "風力発電電力量（月次）"
         domain: power
         unit: "GWh"
-        backfill_start: "2012-01"
+        backfill_start: "2016-04"
         aggregation: monthly_sum
         notes: "陸上＋洋上"
         depends_on: null
@@ -1461,7 +1461,7 @@ sources:
         name: "地熱発電電力量（月次）"
         domain: power
         unit: "GWh"
-        backfill_start: "2012-01"
+        backfill_start: "2016-04"
         aggregation: monthly_sum
         notes: "国内合計"
         depends_on: null
@@ -1469,7 +1469,7 @@ sources:
         name: "バイオマス発電電力量（月次）"
         domain: power
         unit: "GWh"
-        backfill_start: "2012-01"
+        backfill_start: "2016-04"
         aggregation: monthly_sum
         notes: "FIT/FIP 主体"
         depends_on: null
@@ -1477,31 +1477,31 @@ sources:
         name: "販売電力量合計（月次）"
         domain: power
         unit: "GWh"
-        backfill_start: "2012-01"
+        backfill_start: "2016-04"
         aggregation: monthly_sum
-        notes: "電灯＋電力の合計"
+        notes: "全電気事業者の需要合計（電気事業者の販売電力量＋特定供給・自家消費、全電圧）。meti-demand-lights・meti-demand-power（みなし小売の低圧分だけ）の和ではない。FY2021 以前の表は列が 2 つ左（2026-11-29 修正）"
         depends_on: null
       meti-demand-lights:
-        name: "電灯販売電力量（月次）"
+        name: "電灯販売電力量（みなし小売・低圧、月次）"
         domain: power
         unit: "GWh"
-        backfill_start: "2012-01"
+        backfill_start: "2016-04"
         aggregation: monthly_sum
-        notes: "家庭用需要"
+        notes: "みなし小売電気事業者等（旧一般電気事業者）の低圧 電灯（自由料金＋経過措置料金）。新電力の分は含まない。2026-11-29 修正: 2018-04〜2022-03 は列ずれの別の値（特定需要計＋最終保障供給）だった"
         depends_on: null
       meti-demand-power:
-        name: "電力販売電力量（月次）"
+        name: "低圧電力販売電力量（みなし小売、月次）"
         domain: power
         unit: "GWh"
-        backfill_start: "2012-01"
+        backfill_start: "2016-04"
         aggregation: monthly_sum
-        notes: "業務・産業需要"
+        notes: "みなし小売電気事業者等の低圧 電力（自由料金＋経過措置料金）。特別高圧・高圧（業務・産業の大口）と新電力の分は含まない。2026-11-29 修正: 2018-04〜2022-03 は列ずれの別の値（経過措置の電灯＋離島供給）だった"
         depends_on: null
       meti-renewables-share:
         name: "再エネ比率（発電ベース、月次）"
         domain: power
         unit: "%"
-        backfill_start: "2012-01"
+        backfill_start: "2016-04"
         aggregation: derived
         notes: "(太陽光＋風力＋地熱＋水力＋バイオマス) / 総発電量 × 100"
         depends_on:
