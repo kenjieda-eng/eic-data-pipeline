@@ -4,7 +4,7 @@
 対象（Phase 3-B 第 2 弾、source_map.yaml の `fred-macro` セクション）:
     - us-cpi-yoy            : CPIAUCSL の 12 ヶ月前比 % を算出
     - us-fed-funds-rate     : FEDFUNDS（月次平均、実効レート）
-    - us-industrial-production : INDPRO（Index 2017=100）
+    - us-industrial-production : INDPRO（Index 2022=100。2026-11 の年次改訂で基準年が 2017 → 2022）
 
 方式:
     1. FRED API（公式、API キー必須・無料、120 req/min）を優先。
