@@ -5356,3 +5356,4 @@ date,indicator_id,region,value,source_url
 2026-11-28,jepx-spread-top8-tohoku,tohoku,10.401250000000001,https://www.jepx.jp/_download.php?dir=spot_summary&file=spot_summary_2026.csv
 2026-11-29,jepx-spread-top8-tohoku,tohoku,18.0825,https://www.jepx.jp/_download.php?dir=spot_summary&file=spot_summary_2026.csv
 2026-11-30,jepx-spread-top8-tohoku,tohoku,27.435000000000002,https://www.jepx.jp/_download.php?dir=spot_summary&file=spot_summary_2026.csv
+2026-12-01,jepx-spread-top8-tohoku,tohoku,22.37,https://www.jepx.jp/_download.php?dir=spot_summary&file=spot_summary_2026.csv
