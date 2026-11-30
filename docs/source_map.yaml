@@ -2356,15 +2356,15 @@ sources:
         citation_url: "https://fred.stlouisfed.org/series/FEDFUNDS"
         publisher_detail: "Board of Governors of the Federal Reserve System (US)"
       us-industrial-production:
-        name: "米国鉱工業生産指数（Index 2017=100）"
+        name: "米国鉱工業生産指数（Index 2022=100）"
         domain: macro
         frequency: monthly
-        unit: "index_2017_eq_100"
+        unit: "index (2022=100)"
         fred_series_id: "INDPRO"
         transform: "level"
         backfill_start: "1919-01-01"
         aggregation: raw
-        notes: "INDPRO（Industrial Production Total Index, SA）。製造業＋鉱業＋公益事業の総合指数。Insight #42「米景気 × 日本電力需要」で使用"
+        notes: "INDPRO（Industrial Production Total Index, SA）。製造業＋鉱業＋公益事業の総合指数。2026-11 の年次改訂で基準年が 2017 年から 2022 年に変わった（FRED の値は全期間 2022=100 に置き換わる。名前と単位は 2026-11-30 に追従）。Insight「米鉱工業生産 × 日本電力販売量」（us-industrial-vs-jp-demand）で使用"
         depends_on: null
         citation_url: "https://fred.stlouisfed.org/series/INDPRO"
         publisher_detail: "Board of Governors of the Federal Reserve System (US)"
