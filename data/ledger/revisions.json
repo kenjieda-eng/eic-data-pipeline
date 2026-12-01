@@ -11022,8 +11022,8 @@
       ]
     }
   ],
-  "generated_at": "2026-11-30T13:21:12+09:00",
-  "last_checked": "2026-11-30",
+  "generated_at": "2026-12-01T20:54:02+09:00",
+  "last_checked": "2026-12-01",
   "retention_days": 400,
   "max_dates_per_series": 500
 }

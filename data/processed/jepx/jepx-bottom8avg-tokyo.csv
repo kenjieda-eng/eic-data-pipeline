@@ -5357,3 +5357,4 @@ date,indicator_id,region,value,source_url
 2026-11-29,jepx-bottom8avg-tokyo,tokyo,11.16375,https://www.jepx.jp/_download.php?dir=spot_summary&file=spot_summary_2026.csv
 2026-11-30,jepx-bottom8avg-tokyo,tokyo,20.6075,https://www.jepx.jp/_download.php?dir=spot_summary&file=spot_summary_2026.csv
 2026-12-01,jepx-bottom8avg-tokyo,tokyo,14.73875,https://www.jepx.jp/_download.php?dir=spot_summary&file=spot_summary_2026.csv
+2026-12-02,jepx-bottom8avg-tokyo,tokyo,22.63,https://www.jepx.jp/_download.php?dir=spot_summary&file=spot_summary_2026.csv

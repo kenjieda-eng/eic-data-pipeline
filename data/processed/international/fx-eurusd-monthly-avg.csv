@@ -333,3 +333,4 @@ date,indicator_id,region,value,source_url
 2026-08-01,fx-eurusd-monthly-avg,eu,1.1593095238095241,https://data-api.ecb.europa.eu/service/data/EXR/M.USD.EUR.SP00.A
 2026-09-01,fx-eurusd-monthly-avg,eu,1.1513227272727276,https://data-api.ecb.europa.eu/service/data/EXR/M.USD.EUR.SP00.A
 2026-10-01,fx-eurusd-monthly-avg,eu,1.1201590909090908,https://data-api.ecb.europa.eu/service/data/EXR/M.USD.EUR.SP00.A
+2026-11-01,fx-eurusd-monthly-avg,eu,1.1063523809523812,https://data-api.ecb.europa.eu/service/data/EXR/M.USD.EUR.SP00.A

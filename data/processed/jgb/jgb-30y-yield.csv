@@ -13347,3 +13347,4 @@ date,indicator_id,region,value,source_url
 2026-11-25,jgb-30y-yield,jp,3.998,https://www.mof.go.jp/jgbs/reference/interest_rate/data/jgbcm_all.csv
 2026-11-26,jgb-30y-yield,jp,3.956,https://www.mof.go.jp/jgbs/reference/interest_rate/data/jgbcm_all.csv
 2026-11-27,jgb-30y-yield,jp,3.931,https://www.mof.go.jp/jgbs/reference/interest_rate/data/jgbcm_all.csv
+2026-11-30,jgb-30y-yield,jp,3.944,https://www.mof.go.jp/jgbs/reference/interest_rate/data/jgbcm_all.csv
