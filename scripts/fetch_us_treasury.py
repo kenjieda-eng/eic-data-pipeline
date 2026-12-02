@@ -3,8 +3,9 @@
 
 方式:
     GET https://home.treasury.gov/resource-center/data-chart-center/
-        interest-rates/daily-treasury-rates.csv/{YYYY}/all
-        ?type=daily_treasury_yield_curve&field_tdr_date_value={YYYY}&page&_format=csv
+        interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-{YYYY}.csv
+    （URL は docs/source_map.yaml の base_url / url_template。2026-12-02 に旧 URL
+      daily-treasury-rates.csv/{YYYY}/all?type=… が 404 になり、年ごとのアーカイブに移った）
 
     CSV 構造（UTF-8）:
         行 1: 列ヘッダ "Date,1 Mo,1.5 Month,2 Mo,3 Mo,4 Mo,6 Mo,1 Yr,2 Yr,3 Yr,5 Yr,7 Yr,10 Yr,20 Yr,30 Yr"
