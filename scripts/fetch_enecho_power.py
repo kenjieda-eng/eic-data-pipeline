@@ -1541,8 +1541,13 @@ def fetch_all_months(
         df["source_url"] = cfg.get("source_url", "")
         df = df[["date", "indicator_id", "region", "value", "source_url"]]
         try:
-            write_processed(df, processed_dir, indicator_id)
-            write_metadata_for_indicator(processed_dir, cfg, indicator_id, df)
+            csv_path, _ = write_processed(df, processed_dir, indicator_id)
+            # 2026-12-02: metadata の observation_cutoff は、今回読めた行ではなく書き出した後の CSV 全体から取る。
+            # #79 から通常モードも全年度を読むため、最新 2 年度のダウンロードが失敗した日は、今回の行が
+            # 古い年度だけになる。今回の行から取ると cutoff が戻り（12/2: 需要 3 系列が 2026-08-01 → 2025-03-01）、
+            # Staleness hard check が「止まった系列」と誤って判定した。CSV の値はマージなので消えていない。
+            full = pd.read_csv(csv_path, usecols=["date"])
+            write_metadata_for_indicator(processed_dir, cfg, indicator_id, full)
             total_new_rows += len(df)
         except Exception as e:
             logger.error("write failed for %s: %s", indicator_id, e)
