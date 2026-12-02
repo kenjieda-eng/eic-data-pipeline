@@ -2,6 +2,598 @@
   "schema": 1,
   "days": [
     {
+      "date": "2026-12-02",
+      "base": "be392f9",
+      "head": null,
+      "summary": {
+        "series_revised": 22,
+        "points_revised": 52,
+        "max_rel_change": 0.100196
+      },
+      "series": [
+        {
+          "id": "ember-share-gas-jp",
+          "source": "ember",
+          "source_version": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
+          "revised_count": 3,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-08-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.100196,
+          "max_abs_change": 2.386,
+          "worst": {
+            "date": "2026-09-01",
+            "old": 23.524,
+            "new": 25.881
+          },
+          "revised_dates": [
+            "2026-08-01",
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ember-share-hydro-jp",
+          "source": "ember",
+          "source_version": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
+          "revised_count": 3,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-08-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.057655,
+          "max_abs_change": 0.469,
+          "worst": {
+            "date": "2026-10-01",
+            "old": 7.302,
+            "new": 6.881
+          },
+          "revised_dates": [
+            "2026-08-01",
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ember-share-nuclear-jp",
+          "source": "ember",
+          "source_version": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
+          "revised_count": 3,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-08-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.046939,
+          "max_abs_change": 0.552,
+          "worst": {
+            "date": "2026-10-01",
+            "old": 11.76,
+            "new": 11.208
+          },
+          "revised_dates": [
+            "2026-08-01",
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ember-demand-jp",
+          "source": "ember",
+          "source_version": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
+          "revised_count": 3,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-08-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.046591,
+          "max_abs_change": 3.123,
+          "worst": {
+            "date": "2026-10-01",
+            "old": 67.008,
+            "new": 70.13
+          },
+          "revised_dates": [
+            "2026-08-01",
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ember-generation-jp",
+          "source": "ember",
+          "source_version": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
+          "revised_count": 3,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-08-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.046591,
+          "max_abs_change": 3.123,
+          "worst": {
+            "date": "2026-10-01",
+            "old": 67.008,
+            "new": 70.13
+          },
+          "revised_dates": [
+            "2026-08-01",
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ember-share-solar-jp",
+          "source": "ember",
+          "source_version": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
+          "revised_count": 3,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-08-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.044529,
+          "max_abs_change": 0.516,
+          "worst": {
+            "date": "2026-10-01",
+            "old": 11.588,
+            "new": 11.072
+          },
+          "revised_dates": [
+            "2026-08-01",
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ember-share-wind-jp",
+          "source": "ember",
+          "source_version": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
+          "revised_count": 3,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-08-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.044481,
+          "max_abs_change": 0.081,
+          "worst": {
+            "date": "2026-10-01",
+            "old": 1.821,
+            "new": 1.74
+          },
+          "revised_dates": [
+            "2026-08-01",
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ember-share-coal-jp",
+          "source": "ember",
+          "source_version": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
+          "revised_count": 3,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-08-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.034076,
+          "max_abs_change": 1.173,
+          "worst": {
+            "date": "2026-10-01",
+            "old": 29.728,
+            "new": 28.715
+          },
+          "revised_dates": [
+            "2026-08-01",
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ember-share-hydro-us",
+          "source": "ember",
+          "source_version": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
+          "revised_count": 2,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.030404,
+          "max_abs_change": 0.119,
+          "worst": {
+            "date": "2026-10-01",
+            "old": 3.914,
+            "new": 4.033
+          },
+          "revised_dates": [
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ember-share-bioenergy-jp",
+          "source": "ember",
+          "source_version": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
+          "revised_count": 3,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-08-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.024377,
+          "max_abs_change": 0.181,
+          "worst": {
+            "date": "2026-08-01",
+            "old": 7.425,
+            "new": 7.606
+          },
+          "revised_dates": [
+            "2026-08-01",
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ember-share-coal-us",
+          "source": "ember",
+          "source_version": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
+          "revised_count": 2,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.019311,
+          "max_abs_change": 0.274,
+          "worst": {
+            "date": "2026-10-01",
+            "old": 14.189,
+            "new": 14.463
+          },
+          "revised_dates": [
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ember-share-solar-us",
+          "source": "ember",
+          "source_version": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
+          "revised_count": 2,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.018399,
+          "max_abs_change": 0.185,
+          "worst": {
+            "date": "2026-10-01",
+            "old": 10.055,
+            "new": 10.24
+          },
+          "revised_dates": [
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ember-share-bioenergy-us",
+          "source": "ember",
+          "source_version": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
+          "revised_count": 2,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.017186,
+          "max_abs_change": 0.016,
+          "worst": {
+            "date": "2026-09-01",
+            "old": 0.931,
+            "new": 0.915
+          },
+          "revised_dates": [
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ember-share-nuclear-us",
+          "source": "ember",
+          "source_version": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
+          "revised_count": 2,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.012588,
+          "max_abs_change": 0.216,
+          "worst": {
+            "date": "2026-10-01",
+            "old": 17.159,
+            "new": 16.943
+          },
+          "revised_dates": [
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ember-co2-intensity-jp",
+          "source": "ember",
+          "source_version": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
+          "revised_count": 3,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-08-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.011165,
+          "max_abs_change": 4.832,
+          "worst": {
+            "date": "2026-10-01",
+            "old": 432.784,
+            "new": 437.616
+          },
+          "revised_dates": [
+            "2026-08-01",
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ember-share-gas-us",
+          "source": "ember",
+          "source_version": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
+          "revised_count": 2,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.010837,
+          "max_abs_change": 0.46,
+          "worst": {
+            "date": "2026-10-01",
+            "old": 42.446,
+            "new": 41.986
+          },
+          "revised_dates": [
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ember-share-wind-us",
+          "source": "ember",
+          "source_version": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
+          "revised_count": 2,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.009447,
+          "max_abs_change": 0.082,
+          "worst": {
+            "date": "2026-09-01",
+            "old": 8.257,
+            "new": 8.335
+          },
+          "revised_dates": [
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ember-generation-us",
+          "source": "ember",
+          "source_version": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
+          "revised_count": 2,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.001272,
+          "max_abs_change": 0.514,
+          "worst": {
+            "date": "2026-09-01",
+            "old": 404.196,
+            "new": 403.682
+          },
+          "revised_dates": [
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ember-demand-us",
+          "source": "ember",
+          "source_version": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
+          "revised_count": 2,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.001267,
+          "max_abs_change": 0.514,
+          "worst": {
+            "date": "2026-09-01",
+            "old": 405.687,
+            "new": 405.173
+          },
+          "revised_dates": [
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ember-co2-intensity-us",
+          "source": "ember",
+          "source_version": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
+          "revised_count": 2,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.000937,
+          "max_abs_change": 0.374,
+          "worst": {
+            "date": "2026-09-01",
+            "old": 399.089,
+            "new": 399.463
+          },
+          "revised_dates": [
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ember-demand-cn",
+          "source": "ember",
+          "source_version": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
+          "revised_count": 1,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-10-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.000337,
+          "max_abs_change": 0.289,
+          "worst": {
+            "date": "2026-10-01",
+            "old": 858.235,
+            "new": 858.524
+          },
+          "revised_dates": [
+            "2026-10-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ember-demand-de",
+          "source": "ember",
+          "source_version": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
+          "revised_count": 1,
+          "added": 1,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-10-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 9.1e-05,
+          "max_abs_change": 0.004,
+          "worst": {
+            "date": "2026-10-01",
+            "old": 43.987,
+            "new": 43.983
+          },
+          "revised_dates": [
+            "2026-10-01"
+          ],
+          "truncated": false
+        }
+      ]
+    },
+    {
       "date": "2026-11-30",
       "base": "e3baf6d",
       "head": null,
@@ -11022,8 +11614,8 @@
       ]
     }
   ],
-  "generated_at": "2026-12-01T20:54:02+09:00",
-  "last_checked": "2026-12-01",
+  "generated_at": "2026-12-02T17:49:34+09:00",
+  "last_checked": "2026-12-02",
   "retention_days": 400,
   "max_dates_per_series": 500
 }

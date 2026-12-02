@@ -1,0 +1,118 @@
+{
+  "schema": "today-v1",
+  "date": "2026-12-02",
+  "weekday": "水",
+  "weekend": false,
+  "generatedAt": "2026-12-02T17:49:36+09:00",
+  "lines": [
+    {
+      "indicatorId": "derived:jepx-9-region-avg",
+      "label": "JEPX 全国平均",
+      "unit": "¥/kWh",
+      "dataDate": "2026-12-03",
+      "value": 24.2,
+      "prevDate": "2026-12-02",
+      "prevValue": 23.71,
+      "diff": 0.5,
+      "diffPct": 2.1,
+      "periodLabel": "前日比",
+      "rangePosPct": 36.91,
+      "editor": "haru",
+      "explanation": "2026-12-03 のJEPX 全国平均は 24.20¥/kWh（前日比 +0.50¥/kWh・+2.1%）。直近30日のレンジでは中位圏にある。9エリアの最高は中部 29.01、最低は四国 21.08。"
+    },
+    {
+      "indicatorId": "jepx-spot-tokyo",
+      "label": "JEPX 東京",
+      "unit": "¥/kWh",
+      "dataDate": "2026-12-03",
+      "value": 24.95,
+      "prevDate": "2026-12-02",
+      "prevValue": 27.87,
+      "diff": -2.93,
+      "diffPct": -10.5,
+      "periodLabel": "前日比",
+      "rangePosPct": 0.89,
+      "editor": "haru",
+      "explanation": "2026-12-03 のJEPX 東京は 24.95¥/kWh（前日比 -2.93¥/kWh・-10.5%）。直近30日のレンジでは下位圏にある。"
+    },
+    {
+      "indicatorId": "jepx-spot-kyushu",
+      "label": "JEPX 九州",
+      "unit": "¥/kWh",
+      "dataDate": "2026-12-03",
+      "value": 21.84,
+      "prevDate": "2026-12-02",
+      "prevValue": 20.83,
+      "diff": 1.01,
+      "diffPct": 4.9,
+      "periodLabel": "前日比",
+      "rangePosPct": 30.83,
+      "editor": "haru",
+      "explanation": "2026-12-03 のJEPX 九州は 21.84¥/kWh（前日比 +1.01¥/kWh・+4.9%）。直近30日のレンジでは中位圏にある。"
+    },
+    {
+      "indicatorId": "fuel-lng-jp-cif",
+      "label": "LNG 日本着 (CIF)",
+      "unit": "$/MMBtu",
+      "dataDate": "2026-10-01",
+      "value": 16.59,
+      "prevDate": "2026-09-01",
+      "prevValue": 16.26,
+      "diff": 0.33,
+      "diffPct": 2.0,
+      "periodLabel": "前月比",
+      "rangePosPct": 100.0,
+      "editor": "haru",
+      "explanation": "最新月（2026-10）のLNG 日本着 (CIF)は 16.59$/MMBtu（前月比 +2.0%）。直近12ヶ月のレンジでは上位圏にある。"
+    },
+    {
+      "indicatorId": "fx-usdjpy-monthly-avg",
+      "label": "USD/JPY (月中平均)",
+      "unit": "¥/USD",
+      "dataDate": "2026-10-01",
+      "value": 157.89,
+      "prevDate": "2026-09-01",
+      "prevValue": 156.23,
+      "diff": 1.66,
+      "diffPct": 1.1,
+      "periodLabel": "前月比",
+      "rangePosPct": 38.13,
+      "editor": "makoto",
+      "explanation": "最新月（2026-10）のUSD/JPY (月中平均)は 157.89¥/USD（前月比 +1.1%）。直近12ヶ月のレンジでは中位圏にある。"
+    },
+    {
+      "indicatorId": "jgb-10y-yield",
+      "label": "JGB 10年利回り",
+      "unit": "%",
+      "dataDate": "2026-12-01",
+      "value": 2.72,
+      "prevDate": "2026-11-30",
+      "prevValue": 2.71,
+      "diff": 0.01,
+      "diffPct": 0.5,
+      "periodLabel": "前日比",
+      "rangePosPct": 11.72,
+      "editor": "makoto",
+      "explanation": "2026-12-01 のJGB 10年利回りは 2.72%（前日比 +0.01%・+0.5%）。直近30日のレンジでは下位圏にある。"
+    }
+  ],
+  "alerts": [
+    {
+      "indicatorId": "jepx-spot-tokyo",
+      "label": "JEPX 東京",
+      "diffPct": -10.5,
+      "message": "JEPX 東京 が前日比 -10.5% の変動"
+    },
+    {
+      "indicatorId": "jepx-spot-kyushu",
+      "label": "JEPX 九州",
+      "diffPct": 4.9,
+      "message": "JEPX 九州 が前日比 +4.9% の変動"
+    }
+  ],
+  "relatedInsights": [
+    "jp-power-markets-three-layers",
+    "electricity-bill-structure",
+    "fuel-cost-adjustment"
+  ]
+}
