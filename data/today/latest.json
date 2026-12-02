@@ -1,9 +1,9 @@
 {
   "schema": "today-v1",
-  "date": "2026-12-02",
-  "weekday": "水",
+  "date": "2026-12-03",
+  "weekday": "木",
   "weekend": false,
-  "generatedAt": "2026-12-02T17:49:36+09:00",
+  "generatedAt": "2026-12-03T03:23:48+09:00",
   "lines": [
     {
       "indicatorId": "derived:jepx-9-region-avg",
