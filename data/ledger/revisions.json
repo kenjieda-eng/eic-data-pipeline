@@ -2,6 +2,43 @@
   "schema": 1,
   "days": [
     {
+      "date": "2026-12-04",
+      "base": "4c027cc",
+      "head": null,
+      "summary": {
+        "series_revised": 1,
+        "points_revised": 1,
+        "max_rel_change": 0.023508
+      },
+      "series": [
+        {
+          "id": "fuel-lng-jp-cif",
+          "source": "wb-pink-sheet",
+          "source_version": null,
+          "revised_count": 1,
+          "added": 1,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-10-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.023508,
+          "max_abs_change": 0.39,
+          "worst": {
+            "date": "2026-10-01",
+            "old": 16.59,
+            "new": 16.2
+          },
+          "revised_dates": [
+            "2026-10-01"
+          ],
+          "truncated": false
+        }
+      ]
+    },
+    {
       "date": "2026-12-02",
       "base": "be392f9",
       "head": null,
@@ -11614,8 +11651,8 @@
       ]
     }
   ],
-  "generated_at": "2026-12-03T03:23:46+09:00",
-  "last_checked": "2026-12-03",
+  "generated_at": "2026-12-04T07:17:59+09:00",
+  "last_checked": "2026-12-04",
   "retention_days": 400,
   "max_dates_per_series": 500
 }
