@@ -1051,5 +1051,6 @@ date,indicator_id,region,value,source_url
 2026-06-01,us-nonfarm-payrolls,us,158892.0,https://fred.stlouisfed.org/series/PAYEMS
 2026-07-01,us-nonfarm-payrolls,us,158882.0,https://fred.stlouisfed.org/series/PAYEMS
 2026-08-01,us-nonfarm-payrolls,us,159068.0,https://fred.stlouisfed.org/series/PAYEMS
-2026-09-01,us-nonfarm-payrolls,us,159128.0,https://fred.stlouisfed.org/series/PAYEMS
-2026-10-01,us-nonfarm-payrolls,us,159293.0,https://fred.stlouisfed.org/series/PAYEMS
+2026-09-01,us-nonfarm-payrolls,us,159071.0,https://fred.stlouisfed.org/series/PAYEMS
+2026-10-01,us-nonfarm-payrolls,us,159215.0,https://fred.stlouisfed.org/series/PAYEMS
+2026-11-01,us-nonfarm-payrolls,us,159209.0,https://fred.stlouisfed.org/series/PAYEMS

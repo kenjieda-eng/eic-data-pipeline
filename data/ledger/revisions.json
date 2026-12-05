@@ -2,6 +2,44 @@
   "schema": 1,
   "days": [
     {
+      "date": "2026-12-05",
+      "base": "5d7a14e",
+      "head": null,
+      "summary": {
+        "series_revised": 1,
+        "points_revised": 2,
+        "max_rel_change": 0.00049
+      },
+      "series": [
+        {
+          "id": "us-nonfarm-payrolls",
+          "source": "fred-macro",
+          "source_version": "sha256:4a41adb3ab21e56a79d98c95bf0ce2f7ceae8e0c33809423605a0553660b3ceb",
+          "revised_count": 2,
+          "added": 1,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.00049,
+          "max_abs_change": 78.0,
+          "worst": {
+            "date": "2026-10-01",
+            "old": 159293.0,
+            "new": 159215.0
+          },
+          "revised_dates": [
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "truncated": false
+        }
+      ]
+    },
+    {
       "date": "2026-12-02",
       "base": "be392f9",
       "head": null,
@@ -11614,8 +11652,8 @@
       ]
     }
   ],
-  "generated_at": "2026-12-04T20:43:33+09:00",
-  "last_checked": "2026-12-04",
+  "generated_at": "2026-12-05T13:29:47+09:00",
+  "last_checked": "2026-12-05",
   "retention_days": 400,
   "max_dates_per_series": 500
 }
