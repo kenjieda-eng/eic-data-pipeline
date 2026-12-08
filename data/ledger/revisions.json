@@ -2,6 +2,43 @@
   "schema": 1,
   "days": [
     {
+      "date": "2026-12-08",
+      "base": "378df33",
+      "head": null,
+      "summary": {
+        "series_revised": 1,
+        "points_revised": 1,
+        "max_rel_change": 0.1
+      },
+      "series": [
+        {
+          "id": "jma-precip-chubu",
+          "source": "jma-temp",
+          "source_version": null,
+          "revised_count": 1,
+          "added": 1,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-12-03",
+            "2026-12-03"
+          ],
+          "max_rel_change": 0.1,
+          "max_abs_change": 0.5,
+          "worst": {
+            "date": "2026-12-03",
+            "old": 5.0,
+            "new": 4.5
+          },
+          "revised_dates": [
+            "2026-12-03"
+          ],
+          "truncated": false
+        }
+      ]
+    },
+    {
       "date": "2026-12-05",
       "base": "5d7a14e",
       "head": null,
@@ -11652,8 +11689,8 @@
       ]
     }
   ],
-  "generated_at": "2026-12-07T13:27:11+09:00",
-  "last_checked": "2026-12-07",
+  "generated_at": "2026-12-08T17:22:22+09:00",
+  "last_checked": "2026-12-08",
   "retention_days": 400,
   "max_dates_per_series": 500
 }
