@@ -34,10 +34,12 @@ name: OCCTO Capacity Market Annual Fetch
 
 on:
   schedule:
-    # JST 月曜 12:00 = UTC 月曜 03:00（UTC→JST は +9h。03:00 UTC なら曜日が跨がらない）。
+    # JST 月曜 12:17 = UTC 月曜 03:17（UTC→JST は +9h。03:17 UTC なら曜日が跨がらない）。
+    # 2026-12-08 に 0 分 → 17 分へ: nightly（2026-10-07）と同じく、毎正時の schedule は GitHub 側で
+    # 遅延・欠落しやすいため（2026-12-07 の初回は 12:00 の定時が来ず、21:53 JST に遅れて実行された）。
     # cron 欄 = 分 時 日 月 曜日。日と曜日を両方指定すると OR 評価になる仕様のため、
     # 「12・1・2・3 月の月曜だけ」は 日=* / 月=12,1,2,3 / 曜日=1(月) と書く。
-    - cron: "0 3 * 12,1,2,3 1"
+    - cron: "17 3 * 12,1,2,3 1"
   workflow_dispatch:
     inputs:
       backfill:
