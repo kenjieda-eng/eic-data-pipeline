@@ -1,24 +1,19 @@
 {
   "schema": "raw-ledger-v1",
-  "updated_at": "2026-12-10T20:25:13+09:00",
+  "updated_at": "2026-12-11T21:10:43+09:00",
   "sources": {
     "boj-tankan": {
-      "digest": "sha256:f143966edc8ac978276b78af7d9e558161d88df877e8062115992c3402576952",
-      "stable_since": "2026-12-10",
-      "last_seen": "2026-12-10",
+      "digest": "sha256:a290398b6a5c0ff3e0f2f01287f02956698e771ef8b2d2670ac9b4919ce59b2f",
+      "stable_since": "2026-12-11",
+      "last_seen": "2026-12-11",
       "keys": {
         "boj_CO.csv": {
-          "file": "boj_CO_20261210.csv",
-          "sha256": "19a2467ccd89ce1d648bedb8f651558cd020550e5a96242114f0f04b311b9e77",
+          "file": "boj_CO_20261211.csv",
+          "sha256": "51f6d083c5eb249438146546433d96cbde006fcc2ab3a14614e649a1a889ac23",
           "size": 123953
         }
       },
       "history": [
-        {
-          "digest": "sha256:fc017e053a5425b9988ce1cb6b4a00acdb28134b2f746051d87a69b48c3dece4",
-          "first_seen": "2026-10-13",
-          "last_seen": "2026-10-13"
-        },
         {
           "digest": "sha256:bbb04a74c572a57ed2e397bebe99ad0170e493798919b58fcd00bd90cd19c9f6",
           "first_seen": "2026-10-14",
@@ -313,13 +308,18 @@
           "digest": "sha256:f143966edc8ac978276b78af7d9e558161d88df877e8062115992c3402576952",
           "first_seen": "2026-12-10",
           "last_seen": "2026-12-10"
+        },
+        {
+          "digest": "sha256:a290398b6a5c0ff3e0f2f01287f02956698e771ef8b2d2670ac9b4919ce59b2f",
+          "first_seen": "2026-12-11",
+          "last_seen": "2026-12-11"
         }
       ]
     },
     "ecb": {
-      "digest": "sha256:1dd49c3bd1f1740ded0ba7f0ef3c0d06e73ef9f61093b0099bdd23c66c16c930",
-      "stable_since": "2026-12-10",
-      "last_seen": "2026-12-10",
+      "digest": "sha256:5566f59dfdec779592d1fda40330ea94bf497f7e6d35d43e42c95524926d4ded",
+      "stable_since": "2026-12-11",
+      "last_seen": "2026-12-11",
       "keys": {
         "ecb_EXR_M_JPY_EUR_SP00_A.csv": {
           "file": "ecb_EXR_M_JPY_EUR_SP00_A_20261201.csv",
@@ -332,27 +332,22 @@
           "size": 8004
         },
         "ecb_FM_D_U2_EUR_4F_KR_DFR_LEV.csv": {
-          "file": "ecb_FM_D_U2_EUR_4F_KR_DFR_LEV_20261210.csv",
-          "sha256": "730621e31d8079d60ea8de75acc8a4251257ded980f9b4f57350af4d9b6dfabe",
-          "size": 328031
+          "file": "ecb_FM_D_U2_EUR_4F_KR_DFR_LEV_20261211.csv",
+          "sha256": "38899be00127dd44e0a4e320887964c8936ab8a834a758caf0b559be4f7a2b1e",
+          "size": 328328
         },
         "ecb_FM_D_U2_EUR_4F_KR_MLFR_LEV.csv": {
-          "file": "ecb_FM_D_U2_EUR_4F_KR_MLFR_LEV_20261210.csv",
-          "sha256": "f07d665e2eab3a68c3da0bf0caf2ecc4896d9c11d685d15d19c6a0eed484737d",
-          "size": 351475
+          "file": "ecb_FM_D_U2_EUR_4F_KR_MLFR_LEV_20261211.csv",
+          "sha256": "e7536deff894e20d21ca515b2242d598c6a21b8ac5d6ce928da985fe77abe110",
+          "size": 351792
         },
         "ecb_FM_D_U2_EUR_4F_KR_MRR_FR_LEV.csv": {
-          "file": "ecb_FM_D_U2_EUR_4F_KR_MRR_FR_LEV_20261210.csv",
-          "sha256": "196bd8f1c2630d1c7bac346dfa321dc44a9dd0e004f470e062321c9e9be6a714",
-          "size": 411455
+          "file": "ecb_FM_D_U2_EUR_4F_KR_MRR_FR_LEV_20261211.csv",
+          "sha256": "bbf330c2e2e72b6e10454a75517406abe1fbd05f58f7259a357d6c2596e83edf",
+          "size": 411827
         }
       },
       "history": [
-        {
-          "digest": "sha256:c90e789bc76ebcac72962d5594526d82e490690179ea44acfbda204434466e29",
-          "first_seen": "2026-10-10",
-          "last_seen": "2026-10-10"
-        },
         {
           "digest": "sha256:55e1fbabd30ee74d3e04940edc71fe719c70adf0abded39ddc184e83b7a1b03f",
           "first_seen": "2026-10-11",
@@ -647,26 +642,31 @@
           "digest": "sha256:1dd49c3bd1f1740ded0ba7f0ef3c0d06e73ef9f61093b0099bdd23c66c16c930",
           "first_seen": "2026-12-10",
           "last_seen": "2026-12-10"
+        },
+        {
+          "digest": "sha256:5566f59dfdec779592d1fda40330ea94bf497f7e6d35d43e42c95524926d4ded",
+          "first_seen": "2026-12-11",
+          "last_seen": "2026-12-11"
         }
       ]
     },
     "edinet": {
       "digest": "sha256:13167e31caaae7db1b48f7953bab620a4b9d6eb684a6ebfc47a8e31fe8fb2b90",
       "stable_since": "2026-08-22",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-11",
       "keys": null,
       "history": [
         {
           "digest": "sha256:13167e31caaae7db1b48f7953bab620a4b9d6eb684a6ebfc47a8e31fe8fb2b90",
           "first_seen": "2026-08-22",
-          "last_seen": "2026-12-10"
+          "last_seen": "2026-12-11"
         }
       ]
     },
     "eia_intl": {
       "digest": "sha256:80313e939bb9d75766ed0add94a354c35c2c1bfbc5c970289af52a7391dc5a81",
       "stable_since": "2026-10-03",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-11",
       "keys": {
         "eia_intl_gdp.json": {
           "file": "eia_intl_gdp_20261003.json",
@@ -713,14 +713,14 @@
         {
           "digest": "sha256:80313e939bb9d75766ed0add94a354c35c2c1bfbc5c970289af52a7391dc5a81",
           "first_seen": "2026-10-03",
-          "last_seen": "2026-12-10"
+          "last_seen": "2026-12-11"
         }
       ]
     },
     "ember": {
       "digest": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
       "stable_since": "2026-12-02",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-11",
       "keys": {
         "ember_monthly.csv": {
           "file": "ember_monthly_20261202.csv",
@@ -797,14 +797,14 @@
         {
           "digest": "sha256:666407b33f8dbf3f74c2eba5c96710f9d988f5307bd7d4ed49357248c9a1a97b",
           "first_seen": "2026-12-02",
-          "last_seen": "2026-12-10"
+          "last_seen": "2026-12-11"
         }
       ]
     },
     "enecho-power": {
       "digest": "sha256:dad8be5ad7bb7be3ac652076bc1e8dbc08dbf994b04b00bf0963207a4e18515c",
       "stable_since": "2026-11-30",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-11",
       "keys": {
         "2-1-2018.xlsx": {
           "file": "2-1-2018.xlsx",
@@ -956,14 +956,14 @@
         {
           "digest": "sha256:dad8be5ad7bb7be3ac652076bc1e8dbc08dbf994b04b00bf0963207a4e18515c",
           "first_seen": "2026-11-30",
-          "last_seen": "2026-12-10"
+          "last_seen": "2026-12-11"
         }
       ]
     },
     "estat": {
       "digest": "sha256:2e2e15bc8a83b6715a4de974afd7dfca0fdd2abf31b1c82f9c6b66a3db970f21",
       "stable_since": "2026-12-10",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-11",
       "keys": {
         "jpn-cpi-yoy.json": {
           "file": "jpn-cpi-yoy_20261120.json",
@@ -1290,14 +1290,14 @@
         {
           "digest": "sha256:2e2e15bc8a83b6715a4de974afd7dfca0fdd2abf31b1c82f9c6b66a3db970f21",
           "first_seen": "2026-12-10",
-          "last_seen": "2026-12-10"
+          "last_seen": "2026-12-11"
         }
       ]
     },
     "estat_trade": {
       "digest": "sha256:c94a81692f1fb5eed7b79cb56dcc35a7c269027d6c9de0e73483da8989ce8508",
       "stable_since": "2026-11-12",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-11",
       "keys": {
         "coal_0003313966.json": {
           "file": "coal_0003313966_20261029.json",
@@ -1629,14 +1629,14 @@
         {
           "digest": "sha256:c94a81692f1fb5eed7b79cb56dcc35a7c269027d6c9de0e73483da8989ce8508",
           "first_seen": "2026-11-12",
-          "last_seen": "2026-12-10"
+          "last_seen": "2026-12-11"
         }
       ]
     },
     "eu-ets": {
       "digest": "sha256:fd4fb34f2127f8d3b8686fd50798fccc10d25a2b521dd0a2e00aab6e4ac3f945",
       "stable_since": "2026-06-01",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-11",
       "keys": {
         "eu_ets_full.csv": {
           "file": "eu_ets_full_20260601.csv",
@@ -1653,14 +1653,14 @@
         {
           "digest": "sha256:fd4fb34f2127f8d3b8686fd50798fccc10d25a2b521dd0a2e00aab6e4ac3f945",
           "first_seen": "2026-06-01",
-          "last_seen": "2026-12-10"
+          "last_seen": "2026-12-11"
         }
       ]
     },
     "fit": {
       "digest": "sha256:339e2e7b7517f293040533ac8b03d300322862c48bb492dab7ae26a8e1bb5548",
       "stable_since": "2026-09-08",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-11",
       "keys": {
         "current.html": {
           "file": "current_20260707.html",
@@ -1697,14 +1697,14 @@
         {
           "digest": "sha256:339e2e7b7517f293040533ac8b03d300322862c48bb492dab7ae26a8e1bb5548",
           "first_seen": "2026-09-08",
-          "last_seen": "2026-12-10"
+          "last_seen": "2026-12-11"
         }
       ]
     },
     "fred-macro": {
-      "digest": "sha256:4a41adb3ab21e56a79d98c95bf0ce2f7ceae8e0c33809423605a0553660b3ceb",
-      "stable_since": "2026-12-05",
-      "last_seen": "2026-12-10",
+      "digest": "sha256:aa2e77ca2e2d72e65d0a6a8d2453384a1978fbd5a9064cb1ed5982d67a4617ec",
+      "stable_since": "2026-12-11",
+      "last_seen": "2026-12-11",
       "keys": {
         "CPIAUCSL.csv": {
           "file": "CPIAUCSL_20261022.csv",
@@ -1712,9 +1712,9 @@
           "size": 898
         },
         "CPIAUCSL.json": {
-          "file": "CPIAUCSL_20261111.json",
-          "sha256": "0c87f7ca1416109937c7293e19e0e9565f2c6400fd8ca13b601fbba80809b2fa",
-          "size": 92589
+          "file": "CPIAUCSL_20261211.json",
+          "sha256": "f83dd722f05102addee9fa7aa97e9963cbb5148bb87e0ee59a9d9ed5b09296a8",
+          "size": 92687
         },
         "CPIENGSL.csv": {
           "file": "CPIENGSL_20261022.csv",
@@ -1722,9 +1722,9 @@
           "size": 898
         },
         "CPIENGSL.json": {
-          "file": "CPIENGSL_20261111.json",
-          "sha256": "236ea170688b14b0e9d1a58134a8b26174c4b39822110b0a986a509f23c6f562",
-          "size": 80869
+          "file": "CPIENGSL_20261211.json",
+          "sha256": "10d0d0bd184897ee17e3ebcff703fd8515ee8cdba18603310053fb008f496b34",
+          "size": 80966
         },
         "CPIUFDSL.csv": {
           "file": "CPIUFDSL_20261022.csv",
@@ -1732,9 +1732,9 @@
           "size": 898
         },
         "CPIUFDSL.json": {
-          "file": "CPIUFDSL_20261111.json",
-          "sha256": "d352bce20c586c7d8b141c53eb1916b0179d2ff9f3a689c021d4db9d4a1d865d",
-          "size": 92272
+          "file": "CPIUFDSL_20261211.json",
+          "sha256": "82fb8417a3bc6e39e3a59064d2ab2b9b29913eb15c64734754a3528f55d3c6bd",
+          "size": 92370
         },
         "FEDFUNDS.csv": {
           "file": "FEDFUNDS_20261022.csv",
@@ -1778,11 +1778,6 @@
         }
       },
       "history": [
-        {
-          "digest": "sha256:f52480e936d0872b7741b3a5dd52a5ebea1f2f674ff70e787885f8bb4e661745",
-          "first_seen": "2026-09-06",
-          "last_seen": "2026-09-06"
-        },
         {
           "digest": "sha256:41f19dac727af6c28e80e2f9d2da7036c7a1697f9c932b7314c7bd715cfb6dab",
           "first_seen": "2026-09-07",
@@ -2077,13 +2072,18 @@
           "digest": "sha256:4a41adb3ab21e56a79d98c95bf0ce2f7ceae8e0c33809423605a0553660b3ceb",
           "first_seen": "2026-12-05",
           "last_seen": "2026-12-10"
+        },
+        {
+          "digest": "sha256:aa2e77ca2e2d72e65d0a6a8d2453384a1978fbd5a9064cb1ed5982d67a4617ec",
+          "first_seen": "2026-12-11",
+          "last_seen": "2026-12-11"
         }
       ]
     },
     "fuel": {
       "digest": "sha256:8047b1c79c7520678d4863956ca3d2929e63dad01885870537d880a92d9ad1dd",
       "stable_since": "2026-12-04",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-11",
       "keys": {
         "CMO-Historical-Data-Monthly.xlsx": {
           "file": "CMO-Historical-Data-Monthly_20261204.xlsx",
@@ -2125,27 +2125,22 @@
         {
           "digest": "sha256:8047b1c79c7520678d4863956ca3d2929e63dad01885870537d880a92d9ad1dd",
           "first_seen": "2026-12-04",
-          "last_seen": "2026-12-10"
+          "last_seen": "2026-12-11"
         }
       ]
     },
     "fx": {
-      "digest": "sha256:5ab701a96ee5517ad3406d27945e96ab6cfc9c2c06c6cb72020ea8fdbeb35526",
-      "stable_since": "2026-12-10",
-      "last_seen": "2026-12-10",
+      "digest": "sha256:71afe72ef0733bf5030d872ab29687fc5de3b3faab7acd07fa8567b926a8effb",
+      "stable_since": "2026-12-11",
+      "last_seen": "2026-12-11",
       "keys": {
         "boj_FM08.csv": {
-          "file": "boj_FM08_20261210.csv",
-          "sha256": "5c1f1d3a23a5b2d67648e4ecfb20dca00c39a453a243dc2f3c62fc6ba2aa4f92",
+          "file": "boj_FM08_20261211.csv",
+          "sha256": "44918dcb1421a27dcacb3f0aeac703a82f9a56df50006f8b0eaeeadef8c498fa",
           "size": 406664
         }
       },
       "history": [
-        {
-          "digest": "sha256:d3f25767eb22808a86e6a86dd95a3b4cd5529d8a0e0d2c2b7eac1467b910c58f",
-          "first_seen": "2026-10-13",
-          "last_seen": "2026-10-13"
-        },
         {
           "digest": "sha256:994fad102aee20da46aea59fa160311a4a66e20530211e86064421f388fdc50f",
           "first_seen": "2026-10-14",
@@ -2440,13 +2435,18 @@
           "digest": "sha256:5ab701a96ee5517ad3406d27945e96ab6cfc9c2c06c6cb72020ea8fdbeb35526",
           "first_seen": "2026-12-10",
           "last_seen": "2026-12-10"
+        },
+        {
+          "digest": "sha256:71afe72ef0733bf5030d872ab29687fc5de3b3faab7acd07fa8567b926a8effb",
+          "first_seen": "2026-12-11",
+          "last_seen": "2026-12-11"
         }
       ]
     },
     "gio": {
       "digest": "sha256:4f5f9b22a0e9af57cd122603f475d1d8aabcb69074e6a0c324181008ae500899",
       "stable_since": "2026-08-08",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-11",
       "keys": {
         "L5-7gas_2026_gioweb_ver1.0.xlsx": {
           "file": "L5-7gas_2026_gioweb_ver1.0.xlsx",
@@ -2458,14 +2458,14 @@
         {
           "digest": "sha256:4f5f9b22a0e9af57cd122603f475d1d8aabcb69074e6a0c324181008ae500899",
           "first_seen": "2026-08-08",
-          "last_seen": "2026-12-10"
+          "last_seen": "2026-12-11"
         }
       ]
     },
     "jepx": {
-      "digest": "sha256:c09931073890211bb7727f9f9dbf60c0432775ea83b941f0339d368bc851a975",
-      "stable_since": "2026-12-10",
-      "last_seen": "2026-12-10",
+      "digest": "sha256:c78785bb9813d571e850b76083d1718923f5990e53741f89e7feca73494aec83",
+      "stable_since": "2026-12-11",
+      "last_seen": "2026-12-11",
       "keys": {
         "_listing_debug.html": {
           "file": "_listing_debug.html",
@@ -2549,16 +2549,11 @@
         },
         "spot_summary_2026.csv": {
           "file": "spot_summary_2026.csv",
-          "sha256": "eff7118833f44277aa377b54890355288c3610a8cc090a7eb02ae6ccb63eebe7",
-          "size": 1609545
+          "sha256": "5982c929eff32ce9381c03281e9fedf210d8ed7055d27a6645ed301415ff939a",
+          "size": 1615941
         }
       },
       "history": [
-        {
-          "digest": "sha256:0c9a22715fa700f92e9b401216d9f0b965d4c106362372738c09854c193e69c5",
-          "first_seen": "2026-10-11",
-          "last_seen": "2026-10-11"
-        },
         {
           "digest": "sha256:f733eeb5dfe42b155dc8e66864c29a72fc810fec73de4106679d90749c0afef6",
           "first_seen": "2026-10-12",
@@ -2853,13 +2848,18 @@
           "digest": "sha256:c09931073890211bb7727f9f9dbf60c0432775ea83b941f0339d368bc851a975",
           "first_seen": "2026-12-10",
           "last_seen": "2026-12-10"
+        },
+        {
+          "digest": "sha256:c78785bb9813d571e850b76083d1718923f5990e53741f89e7feca73494aec83",
+          "first_seen": "2026-12-11",
+          "last_seen": "2026-12-11"
         }
       ]
     },
     "jepx-nonfossil": {
       "digest": "sha256:1fb5f42060215e95fc846d241623be4c7d535d2107f7439097ae070c00097d2d",
       "stable_since": "2026-12-01",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-11",
       "keys": {
         "nf_summary_2017.csv": {
           "file": "nf_summary_2017.csv",
@@ -2931,19 +2931,19 @@
         {
           "digest": "sha256:1fb5f42060215e95fc846d241623be4c7d535d2107f7439097ae070c00097d2d",
           "first_seen": "2026-12-01",
-          "last_seen": "2026-12-10"
+          "last_seen": "2026-12-11"
         }
       ]
     },
     "jgb": {
-      "digest": "sha256:305ed276436ba1f69a98b50c24c1d0a104a73ec8eef4e51de919a7ba7052aeba",
-      "stable_since": "2026-12-10",
-      "last_seen": "2026-12-10",
+      "digest": "sha256:1ddf0991977447c59d1db8792df9c684c58519b99feed862f3e5ea0cb4e40892",
+      "stable_since": "2026-12-11",
+      "last_seen": "2026-12-11",
       "keys": {
         "jgbcm.csv": {
-          "file": "jgbcm_20261210.csv",
-          "sha256": "c70d94d35da943db35beada0982422b16c3a899599693bdf1c1b372d1ba62f5f",
-          "size": 954
+          "file": "jgbcm_20261211.csv",
+          "sha256": "95daad150dc6f237afd61f38af8eb96867ae6c184f045747b64611fbf7ae4f95",
+          "size": 1053
         },
         "jgbcm_all.csv": {
           "file": "jgbcm_all_20261202.csv",
@@ -2952,11 +2952,6 @@
         }
       },
       "history": [
-        {
-          "digest": "sha256:025879b10011bbd16b480e235dd38cee501ce2a62dde9eb54c950aa1420b131d",
-          "first_seen": "2026-09-10",
-          "last_seen": "2026-09-10"
-        },
         {
           "digest": "sha256:f9c94ad374765a2ee7d79f7f994c98e80a5e956971227872597a00aac67ab7be",
           "first_seen": "2026-09-11",
@@ -3251,20 +3246,20 @@
           "digest": "sha256:305ed276436ba1f69a98b50c24c1d0a104a73ec8eef4e51de919a7ba7052aeba",
           "first_seen": "2026-12-10",
           "last_seen": "2026-12-10"
+        },
+        {
+          "digest": "sha256:1ddf0991977447c59d1db8792df9c684c58519b99feed862f3e5ea0cb4e40892",
+          "first_seen": "2026-12-11",
+          "last_seen": "2026-12-11"
         }
       ]
     },
     "jma": {
-      "digest": "sha256:e4c92c5b4cead7659af38da24ea431eefefccdbcaef9be4518c1b83c3611dc6c",
-      "stable_since": "2026-12-10",
-      "last_seen": "2026-12-10",
+      "digest": "sha256:0d9491290f1360df81adbeb0ccb84450eab9b4c47a2c26bb5eea8e0629ee0e00",
+      "stable_since": "2026-12-11",
+      "last_seen": "2026-12-11",
       "keys": null,
       "history": [
-        {
-          "digest": "sha256:79de34e6b0a45090d955766d7e6bdb51b48ad599d22ae172a24c4bc336ce060a",
-          "first_seen": "2026-10-12",
-          "last_seen": "2026-10-12"
-        },
         {
           "digest": "sha256:1dcee4c9c2bb2314f48269971119568432687c543949f4bf31c8986c18e0defc",
           "first_seen": "2026-10-13",
@@ -3559,18 +3554,23 @@
           "digest": "sha256:e4c92c5b4cead7659af38da24ea431eefefccdbcaef9be4518c1b83c3611dc6c",
           "first_seen": "2026-12-10",
           "last_seen": "2026-12-10"
+        },
+        {
+          "digest": "sha256:0d9491290f1360df81adbeb0ccb84450eab9b4c47a2c26bb5eea8e0629ee0e00",
+          "first_seen": "2026-12-11",
+          "last_seen": "2026-12-11"
         }
       ]
     },
     "nbs-pmi": {
-      "digest": "sha256:4a2b8a360fafef4ab9856c8fc90dcde8c4fe7837177ab286d61bfb338baf93df",
-      "stable_since": "2026-12-04",
-      "last_seen": "2026-12-10",
+      "digest": "sha256:fd6e23c8012fb3a517efea36f478e7c2b06e100d9968b696af834b441d481387",
+      "stable_since": "2026-12-11",
+      "last_seen": "2026-12-11",
       "keys": {
         "index.html": {
-          "file": "index_20261204.html",
-          "sha256": "dc5f90416e08d24cb7d3d2d14466d411eba8d99c0d44ade8a67cb06739328e35",
-          "size": 11914
+          "file": "index_20261211.html",
+          "sha256": "64032466a3263224af43612eb7fe1945dc0303190c8bb6f6d1624f968cb1bb83",
+          "size": 11828
         },
         "index_p2.html": {
           "file": "index_p2_20261029.html",
@@ -3898,13 +3898,18 @@
           "digest": "sha256:4a2b8a360fafef4ab9856c8fc90dcde8c4fe7837177ab286d61bfb338baf93df",
           "first_seen": "2026-12-04",
           "last_seen": "2026-12-10"
+        },
+        {
+          "digest": "sha256:fd6e23c8012fb3a517efea36f478e7c2b06e100d9968b696af834b441d481387",
+          "first_seen": "2026-12-11",
+          "last_seen": "2026-12-11"
         }
       ]
     },
     "occto-capacity": {
       "digest": "sha256:ef257b9b0b210677a412513ba99dfa1f06144d69117e2e7e3855a849de659216",
       "stable_since": "2026-05-20",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-11",
       "keys": {
         "2024_yakujoukekka_csv.zip": {
           "file": "2024_yakujoukekka_csv.zip",
@@ -3941,14 +3946,14 @@
         {
           "digest": "sha256:ef257b9b0b210677a412513ba99dfa1f06144d69117e2e7e3855a849de659216",
           "first_seen": "2026-05-20",
-          "last_seen": "2026-12-10"
+          "last_seen": "2026-12-11"
         }
       ]
     },
     "us-treasury": {
-      "digest": "sha256:3062bf15aa5d40b3bbad63dead61083d212579bfa5a101ce2a88d0d1a0208c8d",
-      "stable_since": "2026-12-10",
-      "last_seen": "2026-12-10",
+      "digest": "sha256:a1cd048c39ce8c35bce72b41d20dbffd9aa5fbadccce5de22cee3cb9ea2db619",
+      "stable_since": "2026-12-11",
+      "last_seen": "2026-12-11",
       "keys": {
         "treasury_yields_1990.csv": {
           "file": "treasury_yields_1990_20260427.csv",
@@ -4131,17 +4136,12 @@
           "size": 20155
         },
         "treasury_yields_2026.csv": {
-          "file": "treasury_yields_2026_20261210.csv",
-          "sha256": "501a3df057c0a18c638a2c9cd76876cff767e29a84b24127d2e4297cebe465a6",
-          "size": 19145
+          "file": "treasury_yields_2026_20261211.csv",
+          "sha256": "e236671bb45657c093cdee143a87363c859915899203cc4251e94cdecf45eb2c",
+          "size": 19226
         }
       },
       "history": [
-        {
-          "digest": "sha256:b4a5adc762dd33428093643488eb207c763537f0dde142bb778786fc2925ad20",
-          "first_seen": "2026-09-12",
-          "last_seen": "2026-09-14"
-        },
         {
           "digest": "sha256:df99be7e7ef8edc12804309b7e6261fc32703639692f087c62e61391b63c2c9a",
           "first_seen": "2026-09-15",
@@ -4436,13 +4436,18 @@
           "digest": "sha256:3062bf15aa5d40b3bbad63dead61083d212579bfa5a101ce2a88d0d1a0208c8d",
           "first_seen": "2026-12-10",
           "last_seen": "2026-12-10"
+        },
+        {
+          "digest": "sha256:a1cd048c39ce8c35bce72b41d20dbffd9aa5fbadccce5de22cee3cb9ea2db619",
+          "first_seen": "2026-12-11",
+          "last_seen": "2026-12-11"
         }
       ]
     },
     "occto-ltdc": {
       "digest": "sha256:7fc4a1ffd16ea282ca53a5f73d8142c6fb68f053c4fac0989ddff1c14cbe6194",
       "stable_since": "2026-09-11",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-11",
       "keys": {
         "longauction_kekka_ousatsu2023.pdf": {
           "file": "longauction_kekka_ousatsu2023.pdf",
@@ -4464,13 +4469,13 @@
         {
           "digest": "sha256:7fc4a1ffd16ea282ca53a5f73d8142c6fb68f053c4fac0989ddff1c14cbe6194",
           "first_seen": "2026-09-11",
-          "last_seen": "2026-12-10"
+          "last_seen": "2026-12-11"
         }
       ]
     }
   },
   "assessment": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "watched": [
       "eia_intl",
       "ember",
