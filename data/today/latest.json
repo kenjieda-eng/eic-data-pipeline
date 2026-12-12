@@ -1,54 +1,54 @@
 {
   "schema": "today-v1",
-  "date": "2026-12-11",
-  "weekday": "金",
-  "weekend": false,
-  "generatedAt": "2026-12-11T21:10:59+09:00",
+  "date": "2026-12-12",
+  "weekday": "土",
+  "weekend": true,
+  "generatedAt": "2026-12-12T21:30:39+09:00",
   "lines": [
     {
       "indicatorId": "derived:jepx-9-region-avg",
       "label": "JEPX 全国平均",
       "unit": "¥/kWh",
-      "dataDate": "2026-12-12",
-      "value": 17.53,
-      "prevDate": "2026-12-11",
-      "prevValue": 22.04,
-      "diff": -4.51,
-      "diffPct": -20.5,
+      "dataDate": "2026-12-13",
+      "value": 18.94,
+      "prevDate": "2026-12-12",
+      "prevValue": 17.53,
+      "diff": 1.42,
+      "diffPct": 8.1,
       "periodLabel": "前日比",
-      "rangePosPct": 5.3,
+      "rangePosPct": 12.02,
       "editor": "haru",
-      "explanation": "2026-12-12 のJEPX 全国平均は 17.53¥/kWh（前日比 -4.51¥/kWh・-20.5%）。直近30日のレンジでは下位圏にある。9エリアの最高は北海道 26.04、最低は四国 10.81。"
+      "explanation": "2026-12-13 のJEPX 全国平均は 18.94¥/kWh（前日比 +1.42¥/kWh・+8.1%）。直近30日のレンジでは下位圏にある。9エリアの最高は東京 25.89、最低は四国 13.79。"
     },
     {
       "indicatorId": "jepx-spot-tokyo",
       "label": "JEPX 東京",
       "unit": "¥/kWh",
-      "dataDate": "2026-12-12",
-      "value": 23.52,
-      "prevDate": "2026-12-11",
-      "prevValue": 29.25,
-      "diff": -5.73,
-      "diffPct": -19.6,
+      "dataDate": "2026-12-13",
+      "value": 25.89,
+      "prevDate": "2026-12-12",
+      "prevValue": 23.52,
+      "diff": 2.37,
+      "diffPct": 10.1,
       "periodLabel": "前日比",
-      "rangePosPct": 8.59,
+      "rangePosPct": 24.15,
       "editor": "haru",
-      "explanation": "2026-12-12 のJEPX 東京は 23.52¥/kWh（前日比 -5.73¥/kWh・-19.6%）。直近30日のレンジでは下位圏にある。"
+      "explanation": "2026-12-13 のJEPX 東京は 25.89¥/kWh（前日比 +2.37¥/kWh・+10.1%）。直近30日のレンジでは中位圏にある。"
     },
     {
       "indicatorId": "jepx-spot-kyushu",
       "label": "JEPX 九州",
       "unit": "¥/kWh",
-      "dataDate": "2026-12-12",
-      "value": 11.71,
-      "prevDate": "2026-12-11",
-      "prevValue": 15.67,
-      "diff": -3.97,
-      "diffPct": -25.3,
+      "dataDate": "2026-12-13",
+      "value": 14.0,
+      "prevDate": "2026-12-12",
+      "prevValue": 11.71,
+      "diff": 2.29,
+      "diffPct": 19.6,
       "periodLabel": "前日比",
-      "rangePosPct": 5.17,
+      "rangePosPct": 12.91,
       "editor": "haru",
-      "explanation": "2026-12-12 のJEPX 九州は 11.71¥/kWh（前日比 -3.97¥/kWh・-25.3%）。直近30日のレンジでは下位圏にある。"
+      "explanation": "2026-12-13 のJEPX 九州は 14.00¥/kWh（前日比 +2.29¥/kWh・+19.6%）。直近30日のレンジでは下位圏にある。"
     },
     {
       "indicatorId": "fuel-lng-jp-cif",
@@ -100,20 +100,20 @@
     {
       "indicatorId": "derived:jepx-9-region-avg",
       "label": "JEPX 全国平均",
-      "diffPct": -20.5,
-      "message": "JEPX 全国平均 が前日比 -20.5% の変動"
+      "diffPct": 8.1,
+      "message": "JEPX 全国平均 が前日比 +8.1% の変動"
     },
     {
       "indicatorId": "jepx-spot-tokyo",
       "label": "JEPX 東京",
-      "diffPct": -19.6,
-      "message": "JEPX 東京 が前日比 -19.6% の変動"
+      "diffPct": 10.1,
+      "message": "JEPX 東京 が前日比 +10.1% の変動"
     },
     {
       "indicatorId": "jepx-spot-kyushu",
       "label": "JEPX 九州",
-      "diffPct": -25.3,
-      "message": "JEPX 九州 が前日比 -25.3% の変動"
+      "diffPct": 19.6,
+      "message": "JEPX 九州 が前日比 +19.6% の変動"
     }
   ],
   "relatedInsights": [
