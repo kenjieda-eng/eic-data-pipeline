@@ -5458,3 +5458,4 @@ date,indicator_id,region,value,source_url
 2026-12-09,jma-temp-max-hokuriku,hokuriku,11.4,https://www.data.jma.go.jp/obd/stats/etrn/view/daily_s1.php?prec_no=56&block_no=47605&year=YYYY&month=MM&day=&view=
 2026-12-10,jma-temp-max-hokuriku,hokuriku,11.3,https://www.data.jma.go.jp/obd/stats/etrn/view/daily_s1.php?prec_no=56&block_no=47605&year=YYYY&month=MM&day=&view=
 2026-12-11,jma-temp-max-hokuriku,hokuriku,11.7,https://www.data.jma.go.jp/obd/stats/etrn/view/daily_s1.php?prec_no=56&block_no=47605&year=YYYY&month=MM&day=&view=
+2026-12-12,jma-temp-max-hokuriku,hokuriku,15.8,https://www.data.jma.go.jp/obd/stats/etrn/view/daily_s1.php?prec_no=56&block_no=47605&year=YYYY&month=MM&day=&view=
