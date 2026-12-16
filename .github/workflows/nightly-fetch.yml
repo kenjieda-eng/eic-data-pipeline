@@ -4,8 +4,12 @@ on:
   schedule:
     # JST 8:17 = UTC 23:17（前日）。2026-10-07 に 0 分 → 17 分へ: 毎正時の schedule は GitHub 側の遅延が大きく
     # （実測 2〜3 時間。9/29 は 11:31 JST 開始、通常 10:13〜10:27）、正時に集中する他リポの job と競合するため。
-    # 実際の着地時刻は nightly の実行ログで確認する（着地の目安は 10:20〜11:40 JST）。
+    # 実際の着地時刻は nightly の実行ログで確認する。
+    # 2026-12-16: 2 本目の定時 JST 14:17 = UTC 5:17 を追加。11 月下旬から GitHub 側の遅延が伸び、8:17 の定時が
+    # 12:14〜翌 1:56 着地（最大 17 時間遅れ）になったため。どちらか先に来た方が取得し、後から来た方は
+    # guard job で何もせずに終える（同じ日に 2 回取りに行かない）。判定は guard job のコメント参照。
     - cron: "17 23 * * *"
+    - cron: "17 5 * * *"
   workflow_dispatch:
     inputs:
       backfill:
@@ -24,7 +28,55 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  guard:
+    # 2026-12-16: 定時 2 本（8:17 / 14:17 JST）の重複防止。schedule 起動のときだけ判定し、手動実行は必ず通す。
+    # 区切りは毎日 10:30 JST（JEPX の翌日分公表 10:00 頃の後）。直近の区切り以降に
+    # 「nightly: data update」の commit が main にもう着地していれば skip=true（fetch job を飛ばす）。
+    # → 区切りから次の区切りまでの 24 時間で nightly の取得は 1 回だけ。
+    # この job が失敗しても fetch は走る（fetch 側の if は !cancelled() で fail-open）。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - name: Checkout main (latest)
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 50
+      - name: Already landed since last 10:30 JST?
+        id: check
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" != "schedule" ]; then
+            echo "event=$EVENT_NAME → 判定しない（実行する）"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          now=$(date +%s)
+          boundary=$(TZ=Asia/Tokyo date -d "today 10:30" +%s)
+          if [ "$now" -lt "$boundary" ]; then
+            boundary=$((boundary - 86400))
+          fi
+          last=$(git log -1 --format=%ct --grep='^nightly: data update ' || true)
+          echo "now=$(TZ=Asia/Tokyo date -d @"$now" '+%F %T') JST"
+          echo "boundary=$(TZ=Asia/Tokyo date -d @"$boundary" '+%F %T') JST"
+          if [ -n "$last" ]; then
+            echo "last nightly commit=$(TZ=Asia/Tokyo date -d @"$last" '+%F %T') JST"
+          else
+            echo "last nightly commit=none"
+          fi
+          if [ -n "$last" ] && [ "$last" -ge "$boundary" ]; then
+            echo "直近の区切り以降に着地済み → この run は何もしない"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
   fetch:
+    needs: guard
+    if: ${{ !cancelled() && needs.guard.outputs.skip != 'true' }}
     # 2026-10-07: ubuntu-latest は 2026-10-19 から Ubuntu 26 へ移行する（Actions の Annotation、actions/runner-images#14748）。
     # Python・ツールの版が予告なく変わる事故を避けるため 24.04 に固定する。26.04 のイメージで動作確認してから上げる。
     runs-on: ubuntu-24.04
@@ -35,6 +87,10 @@ jobs:
       - name: Checkout
         # 2026-04-24: Node.js 24 対応（期限 2026-06-02）で v4 → v5 へ
         uses: actions/checkout@v5
+        with:
+          # 2026-12-16: ref を明示して「checkout する時点の branch の先端」を取る（未指定だと起動時の SHA に固定）。
+          # concurrency で待たされた run が古い SHA から始まり、push が non-fast-forward で落ちるのを防ぐ（12/5 の型）。
+          ref: ${{ github.ref }}
 
       - name: Setup Python
         # 2026-04-24: Node.js 24 対応で v5 → v6 へ
