@@ -4,8 +4,12 @@ on:
   schedule:
     # JST 8:17 = UTC 23:17（前日）。2026-10-07 に 0 分 → 17 分へ: 毎正時の schedule は GitHub 側の遅延が大きく
     # （実測 2〜3 時間。9/29 は 11:31 JST 開始、通常 10:13〜10:27）、正時に集中する他リポの job と競合するため。
-    # 実際の着地時刻は nightly の実行ログで確認する（着地の目安は 10:20〜11:40 JST）。
+    # 実際の着地時刻は nightly の実行ログで確認する。
+    # 2026-12-16: 2 本目の定時 JST 14:17 = UTC 5:17 を追加。11 月下旬から GitHub 側の遅延が伸び、8:17 の定時が
+    # 12:14〜翌 1:56 着地（12/3 は約 23 時間遅れ）になったため。先に来た方が取得し、その JST 日付の
+    # 「nightly: data update YYYY-MM-DD」がもう main にあれば、後から来た方は guard job で何もせずに終える。
     - cron: "17 23 * * *"
+    - cron: "17 5 * * *"
   workflow_dispatch:
     inputs:
       backfill:
@@ -24,7 +28,47 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  guard:
+    # 2026-12-16: 定時 2 本（8:17 / 14:17 JST）の重複防止。schedule 起動のときだけ判定し、手動実行は必ず通す。
+    # 判定: 今日の JST 日付の「nightly: data update YYYY-MM-DD」の commit が main（直近 50 件）にもうあれば
+    # skip=true（fetch job を飛ばす）。commit の題・data/today/archive/{date}.json・revisions の記録は
+    # JST 日付で持つので、同じ日付で 2 回取得すると先の記録が上書きされる（12/4 の revisions が消えた型）。
+    # → schedule 起動の取得は 1 つの JST 日付につき 1 回。
+    # 注意: 前日の定時が日付をまたいで着地した日（例 12/16 01:56）は、その日の 2 本とも skip になる。
+    # この job が失敗しても fetch は走る（fetch 側の if は !cancelled() で fail-open）。
+    # 赤い schedule run をやり直すときは「Re-run failed jobs」を使う（「Re-run all jobs」だと guard が
+    # 自分の run の commit を見て skip し、何も検査せず緑になる）。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - name: Already landed today (JST)?
+        id: check
+        # checkout はしない（data/ を含む作業ツリーは重い）。main の直近 50 commit の題を API で読む。
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$EVENT_NAME" != "schedule" ]; then
+            echo "event=$EVENT_NAME → 判定しない（実行する）"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          today=$(TZ=Asia/Tokyo date +%F)
+          echo "now=$(TZ=Asia/Tokyo date '+%F %T') JST"
+          subjects=$(gh api "repos/${GITHUB_REPOSITORY}/commits?sha=main&per_page=50" --jq '.[].commit.message | split("\n")[0]')
+          if printf '%s\n' "$subjects" | grep -qxF "nightly: data update ${today}"; then
+            echo "「nightly: data update ${today}」は main に着地済み → この run は何もしない"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "「nightly: data update ${today}」はまだ無い → 取得する"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
   fetch:
+    needs: guard
+    if: ${{ !cancelled() && needs.guard.outputs.skip != 'true' }}
     # 2026-10-07: ubuntu-latest は 2026-10-19 から Ubuntu 26 へ移行する（Actions の Annotation、actions/runner-images#14748）。
     # Python・ツールの版が予告なく変わる事故を避けるため 24.04 に固定する。26.04 のイメージで動作確認してから上げる。
     runs-on: ubuntu-24.04
@@ -35,6 +79,10 @@ jobs:
       - name: Checkout
         # 2026-04-24: Node.js 24 対応（期限 2026-06-02）で v4 → v5 へ
         uses: actions/checkout@v5
+        with:
+          # 2026-12-16: ref を明示して「checkout する時点の branch の先端」を取る（未指定だと起動時の SHA に固定）。
+          # concurrency で待たされた run が古い SHA から始まり、push が non-fast-forward で落ちるのを防ぐ（12/5 の型）。
+          ref: ${{ github.ref }}
 
       - name: Setup Python
         # 2026-04-24: Node.js 24 対応で v5 → v6 へ
