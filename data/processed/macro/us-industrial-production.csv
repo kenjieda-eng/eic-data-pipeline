@@ -1288,8 +1288,9 @@ date,indicator_id,region,value,source_url
 2026-03-01,us-industrial-production,us,101.1593,https://fred.stlouisfed.org/series/INDPRO
 2026-04-01,us-industrial-production,us,101.6393,https://fred.stlouisfed.org/series/INDPRO
 2026-05-01,us-industrial-production,us,101.7781,https://fred.stlouisfed.org/series/INDPRO
-2026-06-01,us-industrial-production,us,101.9827,https://fred.stlouisfed.org/series/INDPRO
-2026-07-01,us-industrial-production,us,102.2082,https://fred.stlouisfed.org/series/INDPRO
-2026-08-01,us-industrial-production,us,102.0644,https://fred.stlouisfed.org/series/INDPRO
-2026-09-01,us-industrial-production,us,102.6785,https://fred.stlouisfed.org/series/INDPRO
-2026-10-01,us-industrial-production,us,102.2421,https://fred.stlouisfed.org/series/INDPRO
+2026-06-01,us-industrial-production,us,101.9524,https://fred.stlouisfed.org/series/INDPRO
+2026-07-01,us-industrial-production,us,102.2517,https://fred.stlouisfed.org/series/INDPRO
+2026-08-01,us-industrial-production,us,102.236,https://fred.stlouisfed.org/series/INDPRO
+2026-09-01,us-industrial-production,us,102.8173,https://fred.stlouisfed.org/series/INDPRO
+2026-10-01,us-industrial-production,us,102.4152,https://fred.stlouisfed.org/series/INDPRO
+2026-11-01,us-industrial-production,us,102.2902,https://fred.stlouisfed.org/series/INDPRO

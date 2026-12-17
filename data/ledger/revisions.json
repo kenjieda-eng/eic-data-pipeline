@@ -2,6 +2,47 @@
   "schema": 1,
   "days": [
     {
+      "date": "2026-12-17",
+      "base": "a4b5335",
+      "head": null,
+      "summary": {
+        "series_revised": 1,
+        "points_revised": 5,
+        "max_rel_change": 0.001693
+      },
+      "series": [
+        {
+          "id": "us-industrial-production",
+          "source": "fred-macro",
+          "source_version": "sha256:878ea57aa8a96c2c3fb36cfeba896f17759587faf7273e451ea7ef1b20e026b7",
+          "revised_count": 5,
+          "added": 1,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-06-01",
+            "2026-10-01"
+          ],
+          "max_rel_change": 0.001693,
+          "max_abs_change": 0.1731,
+          "worst": {
+            "date": "2026-10-01",
+            "old": 102.2421,
+            "new": 102.4152
+          },
+          "revised_dates": [
+            "2026-06-01",
+            "2026-07-01",
+            "2026-08-01",
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "truncated": false
+        }
+      ]
+    },
+    {
       "date": "2026-12-08",
       "base": "378df33",
       "head": null,
@@ -11689,8 +11730,8 @@
       ]
     }
   ],
-  "generated_at": "2026-12-16T19:23:57+09:00",
-  "last_checked": "2026-12-16",
+  "generated_at": "2026-12-17T12:28:13+09:00",
+  "last_checked": "2026-12-17",
   "retention_days": 400,
   "max_dates_per_series": 500
 }
