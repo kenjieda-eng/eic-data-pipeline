@@ -309,3 +309,4 @@ date,indicator_id,region,value,source_url
 2026-08-01,ember-co2-intensity-us,us,404.631,https://ember-energy.org/data/monthly-electricity-data/
 2026-09-01,ember-co2-intensity-us,us,399.463,https://ember-energy.org/data/monthly-electricity-data/
 2026-10-01,ember-co2-intensity-us,us,376.642,https://ember-energy.org/data/monthly-electricity-data/
+2026-11-01,ember-co2-intensity-us,us,369.44,https://ember-energy.org/data/monthly-electricity-data/

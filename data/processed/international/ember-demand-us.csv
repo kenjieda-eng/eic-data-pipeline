@@ -309,3 +309,4 @@ date,indicator_id,region,value,source_url
 2026-08-01,ember-demand-us,us,461.452,https://ember-energy.org/data/monthly-electricity-data/
 2026-09-01,ember-demand-us,us,405.173,https://ember-energy.org/data/monthly-electricity-data/
 2026-10-01,ember-demand-us,us,355.175,https://ember-energy.org/data/monthly-electricity-data/
+2026-11-01,ember-demand-us,us,336.418,https://ember-energy.org/data/monthly-electricity-data/
