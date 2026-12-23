@@ -2,6 +2,93 @@
   "schema": 1,
   "days": [
     {
+      "date": "2026-12-23",
+      "base": "2afa90f",
+      "head": null,
+      "summary": {
+        "series_revised": 3,
+        "points_revised": 3,
+        "max_rel_change": 0.1
+      },
+      "series": [
+        {
+          "id": "ecb-rate-dfr",
+          "source": "ecb",
+          "source_version": "sha256:62b8b97cc2411a4ff45f5ad5913089a7dc2681cc85acc61afe52d86ebf5f0798",
+          "revised_count": 1,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-12-01",
+            "2026-12-01"
+          ],
+          "max_rel_change": 0.1,
+          "max_abs_change": 0.25,
+          "worst": {
+            "date": "2026-12-01",
+            "old": 2.5,
+            "new": 2.75
+          },
+          "revised_dates": [
+            "2026-12-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ecb-rate-mrr",
+          "source": "ecb",
+          "source_version": "sha256:62b8b97cc2411a4ff45f5ad5913089a7dc2681cc85acc61afe52d86ebf5f0798",
+          "revised_count": 1,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-12-01",
+            "2026-12-01"
+          ],
+          "max_rel_change": 0.09434,
+          "max_abs_change": 0.25,
+          "worst": {
+            "date": "2026-12-01",
+            "old": 2.65,
+            "new": 2.9
+          },
+          "revised_dates": [
+            "2026-12-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "ecb-rate-mlf",
+          "source": "ecb",
+          "source_version": "sha256:62b8b97cc2411a4ff45f5ad5913089a7dc2681cc85acc61afe52d86ebf5f0798",
+          "revised_count": 1,
+          "added": 0,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-12-01",
+            "2026-12-01"
+          ],
+          "max_rel_change": 0.086207,
+          "max_abs_change": 0.25,
+          "worst": {
+            "date": "2026-12-01",
+            "old": 2.9,
+            "new": 3.15
+          },
+          "revised_dates": [
+            "2026-12-01"
+          ],
+          "truncated": false
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "base": "ebf69b2",
       "head": null,
@@ -12770,8 +12857,8 @@
       ]
     }
   ],
-  "generated_at": "2026-12-22T13:06:39+09:00",
-  "last_checked": "2026-12-22",
+  "generated_at": "2026-12-23T12:31:50+09:00",
+  "last_checked": "2026-12-23",
   "retention_days": 400,
   "max_dates_per_series": 500
 }
