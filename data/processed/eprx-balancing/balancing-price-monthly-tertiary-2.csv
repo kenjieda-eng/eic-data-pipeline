@@ -23,3 +23,9 @@ date,indicator_id,region,value,source_url
 2026-01-01,balancing-price-monthly-tertiary-2,jp,0.93,https://www.eprx.or.jp/information/summary.php
 2026-02-01,balancing-price-monthly-tertiary-2,jp,1.1,https://www.eprx.or.jp/information/summary.php
 2026-03-01,balancing-price-monthly-tertiary-2,jp,1.97,https://www.eprx.or.jp/information/summary.php
+2026-04-01,balancing-price-monthly-tertiary-2,jp,3.02,https://www.eprx.or.jp/information/summary.php
+2026-05-01,balancing-price-monthly-tertiary-2,jp,4.09,https://www.eprx.or.jp/information/summary.php
+2026-06-01,balancing-price-monthly-tertiary-2,jp,2.45,https://www.eprx.or.jp/information/summary.php
+2026-07-01,balancing-price-monthly-tertiary-2,jp,1.88,https://www.eprx.or.jp/information/summary.php
+2026-08-01,balancing-price-monthly-tertiary-2,jp,2.01,https://www.eprx.or.jp/information/summary.php
+2026-09-01,balancing-price-monthly-tertiary-2,jp,2.2,https://www.eprx.or.jp/information/summary.php

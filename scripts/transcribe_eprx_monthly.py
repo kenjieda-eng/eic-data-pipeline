@@ -26,6 +26,14 @@ bess-net（Y-09 (B)、R-24 §4、Y-27 §4）が蓄電池の月次分布を使う
       CAP_NOTICES に転記し、適用開始日に点を置く。行の source_url はこの上限価格ページ（年次取りまとめページではなく）。
     2025 年度版は 2024 年度の月次行も再掲しており（「2024年度」行）、2024 年度版の値と全 72 値が一致する
     （恒等式③）。
+    「2026年度上期の取引実績について」（2026-12-10 公表、2026-12-23 に 45 スライドを修正して同じ URL で差し替え。
+    summary_2026.pdf。2026-12-23 修正版を転記）
+    - 年次版と同じレイアウト・同じページ番号（月次表 p.11/19/27/35/43/51、蓄電池 p.14/22/30/38/46/54、
+      上限価格 p.13/21/29/37/45）。月次表は「2026年度」行が 4〜9 月の 6 値＋右端の「年平均」（＝上期の平均）、
+      10〜3 月は「ー」。「2025年度」行も再掲している（恒等式⑥）。
+    - 上限価格表は「()内は9月1日適用開始」: 複合・一次・二次① 15.00(10.00)、二次②・三次① 7.21(7.21)。
+      既収載の 2026-03-14 と 2026-09-01（CAP_NOTICES）の点と同じ値なので、上限価格の系列には点を足さない（恒等式⑦）。
+    - 通年版（2027 年 6 月公表見込み）も同じ URL で差し替わる見込み。通年版が出たら MONTHLY_OVERALL[2026] に移す。
 
 ■ 恒等式（LTDC と同じく、全部通らなければ CSV を書かない）
     ① 全電源: 月次表右端の 計／年平均 == 年次系列 balancing-price-{product} の値（公表値どうし、完全一致）
@@ -35,6 +43,11 @@ bess-net（Y-09 (B)、R-24 §4、Y-27 §4）が蓄電池の月次分布を使う
     ③ 2025 年度版に再掲された 2024 年度の月次行 == 2024 年度版の月次行（6 商品 × 13 値）
     ④ 上限価格: 2025 年度版の括弧なし値 == 2024 年度版の値（年度初めの上限は両年度同じ）
     ⑤ 公表資料の上限改定（CAP_NOTICES）: 対象商品が年次 PDF の上限表にあり、適用日が年次 PDF の最終点（2026-03-14）より後
+    ⑥ 2026 年度上期版に再掲された 2025 年度の月次行 == 2025 年度版の月次行（6 商品 × 13 値）
+    ⑦ 2026 年度上期版の上限価格表 == 既収載の点（年度初め = 2026-03-14 の改定値、括弧内 = CAP_NOTICES の 9/1 値。
+       二次②・三次① は 9/1 も 7.21 のまま）
+    ⑧ 2026 年度上期版の「年平均」（上期の平均）が 4〜9 月の 6 値の最小〜最大の範囲に入る（転記の桁ずれ検知。
+       年次系列が無いので①の代わり）。蓄電池の上期は照合先が無く、行の長さ（6）と値が正の数であることだけを確かめる
 
 ■ 一次資料の同一性
     EPRX は URL 不変のまま PDF を in-place で差し替える（source_map の注記）。--pdf-dir に PDF があれば
@@ -99,6 +112,13 @@ SOURCES: dict[int, dict[str, str]] = {
         "published": "2026-06-18",
         "title": "2025年度の取引実績について",
     },
+    2026: {
+        "file": "summary_2026.pdf",
+        "url": "https://www.eprx.or.jp/information/summary_2026.pdf",
+        "sha256": "b1f0139d829533b95bc5f619d815efddf3a7aefa4d89a73c4a7f551cdc921117",  # 5,351,553 bytes、2026-12-23 修正版（Last-Modified 2026-12-23 04:27:20 GMT）
+        "published": "2026-12-10",
+        "title": "2026年度上期の取引実績について（2026年12月23日 45スライド修正）",
+    },
 }
 
 # 商品の順序は PDF の章立て（2-1 一次 … 2-6 三次②）
@@ -142,6 +162,43 @@ OVERALL_FY2024_REPRINTED_IN_FY2025: dict[str, list[float]] = {
     "tertiary-1":  [2.54, 2.48, 2.63, 2.55, 3.29, 3.08, 3.21, 2.81, 2.46, 2.42, 2.37, 2.53, 2.69],
     "composite":   [2.67, 2.76, 2.75, 2.66, 3.34, 3.09, 3.34, 3.01, 2.56, 2.51, 2.49, 2.64, 2.80],
     "tertiary-2":  [4.70, 6.03, 2.24, 3.33, 2.65, 4.89, 3.18, 1.18, 1.19, 0.70, 1.08, 1.65, 3.30],
+}
+
+# --- 2026 年度上期版（4〜9 月）。年次版が出るまでの速報。月次表の「2026年度」行の 6 値 + 右端の「年平均」（上期の平均）---
+MONTHLY_OVERALL_H1: dict[int, dict[str, list[float]]] = {
+    2026: {
+        "primary":     [4.26, 4.83, 3.98, 4.33, 4.36, 3.42, 4.18],
+        "secondary-1": [2.95, 2.93, 2.53, 2.61, 2.93, 2.48, 2.74],
+        "secondary-2": [2.64, 2.53, 2.20, 2.36, 2.68, 2.48, 2.49],
+        "tertiary-1":  [2.52, 2.45, 2.08, 2.22, 2.57, 2.26, 2.36],
+        "composite":   [2.89, 3.05, 2.64, 2.89, 3.10, 2.61, 2.87],
+        "tertiary-2":  [3.02, 4.09, 2.45, 1.88, 2.01, 2.20, 2.72],
+    },
+}
+# 2026 年度上期版に再掲された「2025年度」行（恒等式⑥の比較対象。2025 年度版の行と独立に転記）
+OVERALL_FY2025_REPRINTED_IN_FY2026H1: dict[str, list[float]] = {
+    "primary":     [2.85, 3.53, 3.81, 4.38, 3.76, 3.40, 3.33, 4.03, 3.98, 4.47, 4.77, 4.31, 3.93],
+    "secondary-1": [2.40, 2.85, 3.16, 3.36, 3.06, 2.98, 2.78, 2.73, 2.75, 2.66, 2.55, 2.48, 2.79],
+    "secondary-2": [2.29, 2.59, 2.51, 3.43, 2.87, 2.67, 2.46, 2.40, 2.64, 2.28, 2.14, 2.24, 2.53],
+    "tertiary-1":  [2.24, 2.65, 2.51, 3.43, 2.80, 2.66, 2.40, 2.33, 2.43, 2.10, 2.00, 2.18, 2.47],
+    "composite":   [2.39, 2.82, 2.76, 3.72, 3.07, 2.81, 2.57, 2.72, 3.03, 2.93, 2.86, 2.66, 2.83],
+    "tertiary-2":  [1.12, 1.42, 0.99, 0.81, 1.35, 1.13, 0.83, 0.77, 0.59, 0.93, 1.10, 1.97, 1.15],
+}
+# 2026 年度上期版の電源種別別 月次表の「蓄電池」行（4〜9 月の 6 値）
+MONTHLY_BATTERY_H1: dict[int, dict[str, list[float | None]]] = {
+    2026: {
+        "primary":     [9.02, 9.83, 9.52, 8.50, 8.08, 5.16],
+        "secondary-1": [9.54, 11.23, 10.67, 5.52, 5.13, 2.14],
+        "secondary-2": [9.91, 12.51, 11.41, 4.47, 4.07, 1.81],
+        "tertiary-1":  [9.47, 12.53, 11.08, 4.44, 4.03, 1.82],
+        "composite":   [9.00, 9.78, 9.51, 8.48, 8.02, 5.11],
+        "tertiary-2":  [46.42, 48.42, 41.76, 51.61, 51.66, 59.96],
+    },
+}
+# 2026 年度上期版の上限価格表: product: (年度初めの上限, 9 月 1 日適用開始の上限)
+CAP_BY_EDITION_H1: dict[int, dict[str, tuple[float, float]]] = {
+    2026: {"composite": (15.00, 10.00), "primary": (15.00, 10.00), "secondary-1": (15.00, 10.00),
+           "secondary-2": (7.21, 7.21), "tertiary-1": (7.21, 7.21)},
 }
 
 # --- 電源種別別 月次平均落札単価の「蓄電池」行（円/ΔkW・30分）。None = 「ー」（落札なし） ----------
@@ -196,6 +253,11 @@ CAP_NOTICES: list[dict] = [
 def month_dates(fy: int) -> list[str]:
     """年度 fy の 4 月〜翌 3 月の月初日。"""
     return [f"{fy}-{m:02d}-01" for m in range(4, 13)] + [f"{fy + 1}-{m:02d}-01" for m in range(1, 4)]
+
+
+def h1_month_dates(fy: int) -> list[str]:
+    """年度 fy の上期（4〜9 月）の月初日。"""
+    return [f"{fy}-{m:02d}-01" for m in range(4, 10)]
 
 
 def r2(x: float) -> float:
@@ -280,6 +342,31 @@ def check_identities(processed_dir: Path) -> tuple[list[str], list[str]]:
             rec(f"⑤ {pid} 上限価格 公表資料 {n['effective']} = {v}",
                 pid in CAP_BY_EDITION[2025] and n["effective"] > CAP_REVISION_DATE,
                 f"{n['title']}（{n['published']}）")
+    # ⑥ 2026 年度上期版に再掲された 2025 年度行 == 2025 年度版
+    for pid, _jp in PRODUCTS:
+        a, b = MONTHLY_OVERALL[2025][pid], OVERALL_FY2025_REPRINTED_IN_FY2026H1[pid]
+        rec(f"⑥ {pid} 2025年度行（2026年度上期版の再掲）= 2025年度版", a == b, "一致" if a == b else f"{a} != {b}")
+    # ⑦ 2026 年度上期版の上限価格表 == 既収載の点（年度初め = 2026-03-14 の値、9/1 = CAP_NOTICES の値 or 据え置き）
+    notice_0901 = {pid: v for n in CAP_NOTICES if n["effective"] == "2026-09-01" for pid, v in n["values"].items()}
+    for fy, caps in sorted(CAP_BY_EDITION_H1.items()):
+        for pid, (start, sep) in caps.items():
+            rev = CAP_BY_EDITION[2025][pid][1]
+            exp_sep = notice_0901.get(pid, rev)
+            rec(f"⑦ FY{fy}上期 {pid} 上限価格 = 既収載の点", rev is not None and abs(start - rev) < 1e-9 and abs(sep - exp_sep) < 1e-9,
+                f"年度初め {start} vs {rev}、9/1 {sep} vs {exp_sep}")
+    # ⑧ 上期の「年平均」が 6 値の範囲内（転記の桁ずれ検知）。蓄電池は行長 6・正の数だけ
+    for fy in sorted(MONTHLY_OVERALL_H1):
+        for pid, _jp in PRODUCTS:
+            row = MONTHLY_OVERALL_H1[fy][pid]
+            if len(row) != 7:
+                rec(f"FY{fy}上期 {pid} 全電源 行長", False, f"{len(row)} != 7")
+                continue
+            m6, avg = row[:6], row[6]
+            rec(f"⑧ FY{fy}上期 {pid} 年平均列が 4〜9 月の範囲内", min(m6) - 1e-9 <= avg <= max(m6) + 1e-9,
+                f"{avg} in [{min(m6)}, {max(m6)}]")
+            b = MONTHLY_BATTERY_H1[fy][pid]
+            good = len(b) == 6 and all(v is None or v > 0 for v in b)
+            rec(f"⑧ FY{fy}上期 {pid} 蓄電池 行長 6・正の数", good, f"n={len(b)}")
     return ok, ng
 
 
@@ -296,6 +383,13 @@ def build_rows() -> list[dict]:
                 add(d, f"balancing-price-monthly-{pid}", v)
             for d, v in zip(dates, MONTHLY_BATTERY[fy][pid]):
                 add(d, f"balancing-price-monthly-{pid}-battery", v)  # None → null
+    for fy in sorted(MONTHLY_OVERALL_H1):  # 上期版（4〜9 月）。上期の「年平均」列は系列に入れない（年次系列は通年版で）
+        dates = h1_month_dates(fy)
+        for pid, _jp in PRODUCTS:
+            for d, v in zip(dates, MONTHLY_OVERALL_H1[fy][pid][:6]):
+                add(d, f"balancing-price-monthly-{pid}", v)
+            for d, v in zip(dates, MONTHLY_BATTERY_H1[fy][pid]):
+                add(d, f"balancing-price-monthly-{pid}-battery", v)
     for pid in CAP_BY_EDITION[2024]:
         add("2024-04-01", f"balancing-price-cap-{pid}", CAP_BY_EDITION[2024][pid][0])
         add("2025-04-01", f"balancing-price-cap-{pid}", CAP_BY_EDITION[2025][pid][0])
