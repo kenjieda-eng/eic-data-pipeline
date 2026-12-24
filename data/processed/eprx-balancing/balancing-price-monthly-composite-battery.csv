@@ -23,3 +23,9 @@ date,indicator_id,region,value,source_url
 2026-01-01,balancing-price-monthly-composite-battery,jp,13.48,https://www.eprx.or.jp/information/summary.php
 2026-02-01,balancing-price-monthly-composite-battery,jp,13.22,https://www.eprx.or.jp/information/summary.php
 2026-03-01,balancing-price-monthly-composite-battery,jp,10.38,https://www.eprx.or.jp/information/summary.php
+2026-04-01,balancing-price-monthly-composite-battery,jp,9.0,https://www.eprx.or.jp/information/summary.php
+2026-05-01,balancing-price-monthly-composite-battery,jp,9.78,https://www.eprx.or.jp/information/summary.php
+2026-06-01,balancing-price-monthly-composite-battery,jp,9.51,https://www.eprx.or.jp/information/summary.php
+2026-07-01,balancing-price-monthly-composite-battery,jp,8.48,https://www.eprx.or.jp/information/summary.php
+2026-08-01,balancing-price-monthly-composite-battery,jp,8.02,https://www.eprx.or.jp/information/summary.php
+2026-09-01,balancing-price-monthly-composite-battery,jp,5.11,https://www.eprx.or.jp/information/summary.php
