@@ -5470,3 +5470,4 @@ date,indicator_id,region,value,source_url
 2026-12-21,jma-sunshine-kyushu,kyushu,2.6,https://www.data.jma.go.jp/obd/stats/etrn/view/daily_s1.php?prec_no=82&block_no=47807&year=YYYY&month=MM&day=&view=
 2026-12-22,jma-sunshine-kyushu,kyushu,6.7,https://www.data.jma.go.jp/obd/stats/etrn/view/daily_s1.php?prec_no=82&block_no=47807&year=YYYY&month=MM&day=&view=
 2026-12-23,jma-sunshine-kyushu,kyushu,4.6,https://www.data.jma.go.jp/obd/stats/etrn/view/daily_s1.php?prec_no=82&block_no=47807&year=YYYY&month=MM&day=&view=
+2026-12-24,jma-sunshine-kyushu,kyushu,0.6,https://www.data.jma.go.jp/obd/stats/etrn/view/daily_s1.php?prec_no=82&block_no=47807&year=YYYY&month=MM&day=&view=
