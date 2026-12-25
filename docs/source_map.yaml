@@ -1415,7 +1415,7 @@ sources:
         unit: "GWh"
         backfill_start: "2016-04"
         aggregation: monthly_sum
-        notes: "発電端ベース。一般送配電＋発電事業者の月合計"
+        notes: "発電端ベース。電力調査統計に報告した電気事業者（一般送配電＋発電事業者）の月合計で、屋根の太陽光や自家発電などは入らない。日本全体の発電電力量（総合エネルギー統計）より少ない（2024 年度は 8,353 億 kWh、日本全体は 9,911 億 kWh）"
         depends_on: null
       meti-gen-thermal:
         name: "火力発電電力量（月次）"
@@ -1423,7 +1423,7 @@ sources:
         unit: "GWh"
         backfill_start: "2016-04"
         aggregation: monthly_sum
-        notes: "LNG・石炭・石油などの合計"
+        notes: "LNG・石炭・石油などの合計。バイオマス（meti-gen-biomass）を内数として含む。電気事業者の報告分だけ"
         depends_on: null
       meti-gen-hydro:
         name: "水力発電電力量（月次）"
@@ -1431,7 +1431,7 @@ sources:
         unit: "GWh"
         backfill_start: "2016-04"
         aggregation: monthly_sum
-        notes: "一般水力＋揚水水力"
+        notes: "一般水力＋揚水水力。電気事業者の報告分だけ"
         depends_on: null
       meti-gen-nuclear:
         name: "原子力発電電力量（月次）"
@@ -1439,7 +1439,7 @@ sources:
         unit: "GWh"
         backfill_start: "2016-04"
         aggregation: monthly_sum
-        notes: "再稼働状況と強く相関"
+        notes: "再稼働状況と強く相関。電気事業者の報告分"
         depends_on: null
       meti-gen-solar:
         name: "太陽光発電電力量（月次）"
@@ -1447,7 +1447,7 @@ sources:
         unit: "GWh"
         backfill_start: "2016-04"
         aggregation: monthly_sum
-        notes: "FIT/FIP 対象＋非対象"
+        notes: "FIT/FIP 対象＋非対象。電気事業者の報告分だけで、屋根の太陽光や自家消費の分は入らない（日本全体の太陽光は総合エネルギー統計で約 1 割、2024 年度確報 9.9%）"
         depends_on: null
       meti-gen-wind:
         name: "風力発電電力量（月次）"
@@ -1455,7 +1455,7 @@ sources:
         unit: "GWh"
         backfill_start: "2016-04"
         aggregation: monthly_sum
-        notes: "陸上＋洋上"
+        notes: "陸上＋洋上。電気事業者の報告分だけ"
         depends_on: null
       meti-gen-geothermal:
         name: "地熱発電電力量（月次）"
@@ -1463,7 +1463,7 @@ sources:
         unit: "GWh"
         backfill_start: "2016-04"
         aggregation: monthly_sum
-        notes: "国内合計"
+        notes: "電気事業者の報告分の合計"
         depends_on: null
       meti-gen-biomass:
         name: "バイオマス発電電力量（月次）"
@@ -1471,7 +1471,7 @@ sources:
         unit: "GWh"
         backfill_start: "2016-04"
         aggregation: monthly_sum
-        notes: "FIT/FIP 主体"
+        notes: "FIT/FIP 主体。火力（meti-gen-thermal）の内数。電気事業者の報告分だけ"
         depends_on: null
       meti-demand-total:
         name: "販売電力量合計（月次）"
@@ -1503,7 +1503,7 @@ sources:
         unit: "%"
         backfill_start: "2016-04"
         aggregation: derived
-        notes: "(太陽光＋風力＋地熱＋水力＋バイオマス) / 総発電量 × 100"
+        notes: "(太陽光＋風力＋地熱＋水力＋バイオマス) / 総発電量 × 100。電気事業者の報告分（電力調査統計）の比率で、日本全体の再エネ比率（総合エネルギー統計、2024 年度確報 23.1%）より低い（2024 年度は 17.9%）。国の目標（2040 年度に再エネ 4〜5 割程度）とは、そのままでは比べられない"
         depends_on:
           - meti-gen-solar
           - meti-gen-wind
@@ -1518,6 +1518,7 @@ sources:
       - ラベル列の揺れ（「火力計」「火力」「火力発電計」など）に対応するため、row_labels はリスト。
       - 単位は「(百万 kWh)」= GWh に正規化（fetch_enecho_power.py で値変換）。
       - meti-renewables-share は他系列から計算される派生指標。D-011 の depends_on を初めて非 null で埋める系列。
+      - 電力調査統計は電気事業者の報告分だけ（屋根の太陽光・自家発電などは入らない）。日本全体の発電電力量・電源構成は総合エネルギー統計（エネルギー需給実績）を使う。meti-gen-thermal は meti-gen-biomass を内数として含む（2026-12-25、Y-40）。
       - ライセンス: 政府標準利用規約 2.0（CC BY 4.0 互換）。出典明示が必須。
 
   occto-capacity:
