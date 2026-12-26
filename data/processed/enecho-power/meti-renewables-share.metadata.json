@@ -8,7 +8,7 @@
   "source_url": "https://www.enecho.meti.go.jp/statistics/electric_power/ep002/",
   "license": "meti-terms",
   "observation_cutoff": "2026-08-01",
-  "updated_at": "2026-12-25T12:11:45+09:00",
+  "updated_at": "2026-12-26T12:04:10+09:00",
   "license_url": "https://www.meti.go.jp/main/rules.html",
   "license_notice": "出典: 資源エネルギー庁「電力調査統計」\n政府標準利用規約 2.0 に従い、出典明示を条件に利用可。\n",
   "tz": "Asia/Tokyo",
@@ -16,7 +16,7 @@
   "backfill_start": "2016-04",
   "publisher": "資源エネルギー庁（METI）",
   "aggregation": "derived",
-  "notes": "(太陽光＋風力＋地熱＋水力＋バイオマス) / 総発電量 × 100",
+  "notes": "(太陽光＋風力＋地熱＋水力＋バイオマス) / 総発電量 × 100。電気事業者の報告分（電力調査統計）の比率で、日本全体の再エネ比率（総合エネルギー統計、2024 年度確報 23.1%）より低い（2024 年度は 17.9%）。国の目標（2040 年度に再エネ 4〜5 割程度）とは、そのままでは比べられない",
   "depends_on": [
     "meti-gen-solar",
     "meti-gen-wind",
