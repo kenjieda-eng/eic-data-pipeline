@@ -120,7 +120,8 @@ date,indicator_id,region,value,source_url
 2026-02-01,meti-gen-wind,jp,1067.893,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
 2026-03-01,meti-gen-wind,jp,955.88,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
 2026-04-01,meti-gen-wind,jp,976.378,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
-2026-05-01,meti-gen-wind,jp,865.755,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
+2026-05-01,meti-gen-wind,jp,867.489,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
 2026-06-01,meti-gen-wind,jp,664.04,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
 2026-07-01,meti-gen-wind,jp,525.207,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
 2026-08-01,meti-gen-wind,jp,623.693,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
+2026-09-01,meti-gen-wind,jp,633.156,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/

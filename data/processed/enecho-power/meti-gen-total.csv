@@ -119,8 +119,9 @@ date,indicator_id,region,value,source_url
 2026-01-01,meti-gen-total,jp,81636.856,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
 2026-02-01,meti-gen-total,jp,69787.506,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
 2026-03-01,meti-gen-total,jp,67411.496,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
-2026-04-01,meti-gen-total,jp,57119.29,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
-2026-05-01,meti-gen-total,jp,56915.295,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
-2026-06-01,meti-gen-total,jp,60829.944,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
-2026-07-01,meti-gen-total,jp,77278.485,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
-2026-08-01,meti-gen-total,jp,75532.086,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
+2026-04-01,meti-gen-total,jp,57112.372,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
+2026-05-01,meti-gen-total,jp,56943.751,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
+2026-06-01,meti-gen-total,jp,60827.002,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
+2026-07-01,meti-gen-total,jp,77274.51,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
+2026-08-01,meti-gen-total,jp,75527.809,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
+2026-09-01,meti-gen-total,jp,66363.368,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/

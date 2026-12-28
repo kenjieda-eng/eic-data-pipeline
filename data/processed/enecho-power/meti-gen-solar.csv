@@ -119,8 +119,9 @@ date,indicator_id,region,value,source_url
 2026-01-01,meti-gen-solar,jp,1696.292,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
 2026-02-01,meti-gen-solar,jp,1836.493,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
 2026-03-01,meti-gen-solar,jp,2553.102,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
-2026-04-01,meti-gen-solar,jp,2357.011,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
-2026-05-01,meti-gen-solar,jp,2786.696,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
-2026-06-01,meti-gen-solar,jp,2379.414,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
-2026-07-01,meti-gen-solar,jp,2902.334,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
-2026-08-01,meti-gen-solar,jp,2926.369,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
+2026-04-01,meti-gen-solar,jp,2350.093,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
+2026-05-01,meti-gen-solar,jp,2813.418,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
+2026-06-01,meti-gen-solar,jp,2376.472,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
+2026-07-01,meti-gen-solar,jp,2898.359,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
+2026-08-01,meti-gen-solar,jp,2922.092,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
+2026-09-01,meti-gen-solar,jp,1885.23,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/

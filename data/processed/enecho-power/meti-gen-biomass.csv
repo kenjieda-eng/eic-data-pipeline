@@ -119,8 +119,9 @@ date,indicator_id,region,value,source_url
 2026-01-01,meti-gen-biomass,jp,3215.45,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
 2026-02-01,meti-gen-biomass,jp,2906.208,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
 2026-03-01,meti-gen-biomass,jp,3197.649,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
-2026-04-01,meti-gen-biomass,jp,2733.716,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
+2026-04-01,meti-gen-biomass,jp,2733.904,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
 2026-05-01,meti-gen-biomass,jp,2480.972,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
 2026-06-01,meti-gen-biomass,jp,2747.004,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
 2026-07-01,meti-gen-biomass,jp,3166.341,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
 2026-08-01,meti-gen-biomass,jp,3474.033,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
+2026-09-01,meti-gen-biomass,jp,3268.917,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/

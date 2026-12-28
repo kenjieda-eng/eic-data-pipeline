@@ -119,8 +119,9 @@ date,indicator_id,region,value,source_url
 2026-01-01,meti-renewables-share,jp,14.343,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
 2026-02-01,meti-renewables-share,jp,15.074,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
 2026-03-01,meti-renewables-share,jp,18.623,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
-2026-04-01,meti-renewables-share,jp,26.045,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
-2026-05-01,meti-renewables-share,jp,26.521,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
-2026-06-01,meti-renewables-share,jp,22.834,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
-2026-07-01,meti-renewables-share,jp,19.14,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
-2026-08-01,meti-renewables-share,jp,18.588,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
+2026-04-01,meti-renewables-share,jp,26.037,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
+2026-05-01,meti-renewables-share,jp,26.558,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
+2026-06-01,meti-renewables-share,jp,22.83,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
+2026-07-01,meti-renewables-share,jp,19.136,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
+2026-08-01,meti-renewables-share,jp,18.583,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/
+2026-09-01,meti-renewables-share,jp,20.087,https://www.enecho.meti.go.jp/statistics/electric_power/ep002/

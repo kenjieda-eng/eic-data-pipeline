@@ -2,6 +2,181 @@
   "schema": 1,
   "days": [
     {
+      "date": "2026-12-28",
+      "base": "91ff33d",
+      "head": null,
+      "summary": {
+        "series_revised": 6,
+        "points_revised": 19,
+        "max_rel_change": 0.009589
+      },
+      "series": [
+        {
+          "id": "meti-gen-solar",
+          "source": "enecho-power",
+          "source_version": "sha256:8037768475b9182210f585349a81f3425be1a5c5123df511c9cdc6927578f102",
+          "revised_count": 5,
+          "added": 1,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-04-01",
+            "2026-08-01"
+          ],
+          "max_rel_change": 0.009589,
+          "max_abs_change": 26.722,
+          "worst": {
+            "date": "2026-05-01",
+            "old": 2786.696,
+            "new": 2813.418
+          },
+          "revised_dates": [
+            "2026-04-01",
+            "2026-05-01",
+            "2026-06-01",
+            "2026-07-01",
+            "2026-08-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "meti-gen-wind",
+          "source": "enecho-power",
+          "source_version": "sha256:8037768475b9182210f585349a81f3425be1a5c5123df511c9cdc6927578f102",
+          "revised_count": 1,
+          "added": 1,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-05-01",
+            "2026-05-01"
+          ],
+          "max_rel_change": 0.002003,
+          "max_abs_change": 1.734,
+          "worst": {
+            "date": "2026-05-01",
+            "old": 865.755,
+            "new": 867.489
+          },
+          "revised_dates": [
+            "2026-05-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "meti-renewables-share",
+          "source": "enecho-power",
+          "source_version": "sha256:8037768475b9182210f585349a81f3425be1a5c5123df511c9cdc6927578f102",
+          "revised_count": 5,
+          "added": 1,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-04-01",
+            "2026-08-01"
+          ],
+          "max_rel_change": 0.001395,
+          "max_abs_change": 0.037,
+          "worst": {
+            "date": "2026-05-01",
+            "old": 26.521,
+            "new": 26.558
+          },
+          "revised_dates": [
+            "2026-04-01",
+            "2026-05-01",
+            "2026-06-01",
+            "2026-07-01",
+            "2026-08-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "meti-gen-total",
+          "source": "enecho-power",
+          "source_version": "sha256:8037768475b9182210f585349a81f3425be1a5c5123df511c9cdc6927578f102",
+          "revised_count": 5,
+          "added": 1,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-04-01",
+            "2026-08-01"
+          ],
+          "max_rel_change": 0.0005,
+          "max_abs_change": 28.456,
+          "worst": {
+            "date": "2026-05-01",
+            "old": 56915.295,
+            "new": 56943.751
+          },
+          "revised_dates": [
+            "2026-04-01",
+            "2026-05-01",
+            "2026-06-01",
+            "2026-07-01",
+            "2026-08-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "meti-gen-biomass",
+          "source": "enecho-power",
+          "source_version": "sha256:8037768475b9182210f585349a81f3425be1a5c5123df511c9cdc6927578f102",
+          "revised_count": 1,
+          "added": 1,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-04-01",
+            "2026-04-01"
+          ],
+          "max_rel_change": 6.9e-05,
+          "max_abs_change": 0.188,
+          "worst": {
+            "date": "2026-04-01",
+            "old": 2733.716,
+            "new": 2733.904
+          },
+          "revised_dates": [
+            "2026-04-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "meti-demand-total",
+          "source": "enecho-power",
+          "source_version": "sha256:8037768475b9182210f585349a81f3425be1a5c5123df511c9cdc6927578f102",
+          "revised_count": 2,
+          "added": 1,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2026-04-01",
+            "2026-06-01"
+          ],
+          "max_rel_change": 4e-06,
+          "max_abs_change": 0.283,
+          "worst": {
+            "date": "2026-04-01",
+            "old": 64637.715,
+            "new": 64637.998
+          },
+          "revised_dates": [
+            "2026-04-01",
+            "2026-06-01"
+          ],
+          "truncated": false
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "base": "2afa90f",
       "head": null,
@@ -12857,8 +13032,8 @@
       ]
     }
   ],
-  "generated_at": "2026-12-27T11:42:25+09:00",
-  "last_checked": "2026-12-27",
+  "generated_at": "2026-12-28T12:03:18+09:00",
+  "last_checked": "2026-12-28",
   "retention_days": 400,
   "max_dates_per_series": 500
 }
