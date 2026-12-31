@@ -8258,3 +8258,4 @@ date,indicator_id,region,value,source_url
 2026-12-24,us-treasury-30y,us,5.43,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve
 2026-12-28,us-treasury-30y,us,5.44,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve
 2026-12-29,us-treasury-30y,us,5.46,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve
+2026-12-30,us-treasury-30y,us,5.47,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve

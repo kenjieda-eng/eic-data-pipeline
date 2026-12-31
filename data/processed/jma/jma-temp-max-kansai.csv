@@ -5476,3 +5476,4 @@ date,indicator_id,region,value,source_url
 2026-12-27,jma-temp-max-kansai,kansai,6.2,https://www.data.jma.go.jp/obd/stats/etrn/view/daily_s1.php?prec_no=62&block_no=47772&year=YYYY&month=MM&day=&view=
 2026-12-28,jma-temp-max-kansai,kansai,9.9,https://www.data.jma.go.jp/obd/stats/etrn/view/daily_s1.php?prec_no=62&block_no=47772&year=YYYY&month=MM&day=&view=
 2026-12-29,jma-temp-max-kansai,kansai,11.4,https://www.data.jma.go.jp/obd/stats/etrn/view/daily_s1.php?prec_no=62&block_no=47772&year=YYYY&month=MM&day=&view=
+2026-12-30,jma-temp-max-kansai,kansai,10.9,https://www.data.jma.go.jp/obd/stats/etrn/view/daily_s1.php?prec_no=62&block_no=47772&year=YYYY&month=MM&day=&view=
