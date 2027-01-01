@@ -5534,6 +5534,33 @@ sources:
       鮮度: 分母（人口・GDP）は最新 2025 で CO2（2024）より 1 年進んでいる。派生は分子で律速
       されるため最新 = 2024。ゲート d で「CO2 に無い period は出力しない」ことを強制する。
       freshness_sla_days は CO2 と同一（1300）でよい。
+
+      ---- 2027-01-01: 14 系列を終端（retired）----
+      EIA が 2026-12 の更新で、地域集計の EU27・OECD と、人口（activityId 33）・GDP（activityId 34）を
+      公表しなくなった（API は 0 行を返す）。EU27・OECD の CO2 2 系列と派生 12 系列は 2024 年で終端
+      （後継なし。CSV は継続配信）。残る 7 系列（世界・日本・中国・米国・日本の燃料別 3）は 2025 年値まで出ている。
+    # 2027-01-01: EIA が 2026-12 の更新（一括ファイル INTL の manifest は 2026-12-15）で、地域集計の EU27・OECD と
+    # 人口（activityId 33）・GDP（activityId 34）を外した。API は 0 行を返し、12/19 から毎晩ゲート c・d・f で exit 1
+    # （fetch_eia_intl.py は 1 本でも破れると全部書かない作りなので、残る 7 系列も 12/18 で止まっていた）。
+    # EU27・OECD の CO2 2 系列と派生 12 系列を 2024 年で終端（D-020 §9.6）。後継なし。CSV（〜2024）は継続配信。
+    # 参考（2027-01-01 に一括ファイルで確認）: EU27 は加盟 27 か国の合計で作り直せる（旧 EIA 値と 2015〜2023 年で
+    # 0.05% 以内）。OECD は 38 か国の合計だと 0.2〜0.3% 小さい。人口・GDP は別の出所が要り、GDP は基準年も変わる。
+    # 取り戻すなら、この retired を外すのではなく、新しい系列として足す。
+    retired:
+      eia-co2-eu27: { successor_id: null }
+      eia-co2-oecd: { successor_id: null }
+      eia-co2-per-capita-world: { successor_id: null }
+      eia-co2-per-capita-jp: { successor_id: null }
+      eia-co2-per-capita-cn: { successor_id: null }
+      eia-co2-per-capita-us: { successor_id: null }
+      eia-co2-per-capita-eu27: { successor_id: null }
+      eia-co2-per-capita-oecd: { successor_id: null }
+      eia-co2-per-gdp-world: { successor_id: null }
+      eia-co2-per-gdp-jp: { successor_id: null }
+      eia-co2-per-gdp-cn: { successor_id: null }
+      eia-co2-per-gdp-us: { successor_id: null }
+      eia-co2-per-gdp-eu27: { successor_id: null }
+      eia-co2-per-gdp-oecd: { successor_id: null }
     indicator_ids:
       - eia-co2-world
       - eia-co2-jp
@@ -5612,7 +5639,7 @@ sources:
         product_id: "4008"
         backfill_start: "1980-01-01"
         aggregation: raw
-        notes: "productId 4008 = CO2 emissions（総計）。EIA独自のエネルギー収支×排出係数による暦年値（エネルギー起源CO2のみ）。UNFCCCインベントリ（GIO・年度）とは方法論・期間定義が異なり数値は一致しない（日本2024年: EIA 941.0 / GIO エネルギー起源 906.6 Mt-CO2）。CH4・N2O・フロン類・LULUCFを含まない。countryRegionId=EU27（type=r/Region）。region 値は既存 ECB 系列の eu（ユーロ圏）と概念が異なるため eu27 とした。"
+        notes: "productId 4008 = CO2 emissions（総計）。EIA独自のエネルギー収支×排出係数による暦年値（エネルギー起源CO2のみ）。UNFCCCインベントリ（GIO・年度）とは方法論・期間定義が異なり数値は一致しない（日本2024年: EIA 941.0 / GIO エネルギー起源 906.6 Mt-CO2）。CH4・N2O・フロン類・LULUCFを含まない。countryRegionId=EU27（type=r/Region）。region 値は既存 ECB 系列の eu（ユーロ圏）と概念が異なるため eu27 とした。2026-12 の EIA の更新で EU27 の集計値が公表されなくなったため 2024 年で終端（2027-01-01 retired、後継なし。CSV は継続配信）。"
         depends_on: null
       eia-co2-oecd:
         name: OECDのCO2排出量（EIA・エネルギー起源）
@@ -5623,7 +5650,7 @@ sources:
         product_id: "4008"
         backfill_start: "1949-01-01"
         aggregation: raw
-        notes: "productId 4008 = CO2 emissions（総計）。EIA独自のエネルギー収支×排出係数による暦年値（エネルギー起源CO2のみ）。UNFCCCインベントリ（GIO・年度）とは方法論・期間定義が異なり数値は一致しない（日本2024年: EIA 941.0 / GIO エネルギー起源 906.6 Mt-CO2）。CH4・N2O・フロン類・LULUCFを含まない。countryRegionId=OECD（type=r/Region）。"
+        notes: "productId 4008 = CO2 emissions（総計）。EIA独自のエネルギー収支×排出係数による暦年値（エネルギー起源CO2のみ）。UNFCCCインベントリ（GIO・年度）とは方法論・期間定義が異なり数値は一致しない（日本2024年: EIA 941.0 / GIO エネルギー起源 906.6 Mt-CO2）。CH4・N2O・フロン類・LULUCFを含まない。countryRegionId=OECD（type=r/Region）。2026-12 の EIA の更新で OECD の集計値が公表されなくなったため 2024 年で終端（2027-01-01 retired、後継なし。CSV は継続配信）。"
         depends_on: null
       # --- 日本の燃料別内訳 3 系列（合計 = eia-co2-jp）---
       eia-co2-jp-coal:
@@ -5670,7 +5697,7 @@ sources:
         numerator_id: eia-co2-world
         backfill_start: "1980-01-01"
         aggregation: derived
-        notes: "一人当たりCO2 = eia-co2-world ÷ 人口。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。日本の人口は総務省 人口推計（各年10月1日基準、当サイト収載は都道府県別）とは基準日・出所が異なる（2024年で差 0.04%）。国際比較の分母としての値である。countryRegionId=WORL（type=r/Region）。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 4.650 t-CO2/人。"
+        notes: "一人当たりCO2 = eia-co2-world ÷ 人口。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。日本の人口は総務省 人口推計（各年10月1日基準、当サイト収載は都道府県別）とは基準日・出所が異なる（2024年で差 0.04%）。国際比較の分母としての値である。countryRegionId=WORL（type=r/Region）。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 4.650 t-CO2/人。2026-12 の EIA の更新で分母の人口・GDP（EU27・OECD は分子の集計値も）が公表されなくなったため 2024 年で終端（2027-01-01 retired、後継なし。CSV は継続配信）。"
         depends_on:
           - eia-co2-world
       eia-co2-per-capita-jp:
@@ -5683,7 +5710,7 @@ sources:
         numerator_id: eia-co2-jp
         backfill_start: "1980-01-01"
         aggregation: derived
-        notes: "一人当たりCO2 = eia-co2-jp ÷ 人口。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。日本の人口は総務省 人口推計（各年10月1日基準、当サイト収載は都道府県別）とは基準日・出所が異なる（2024年で差 0.04%）。国際比較の分母としての値である。countryRegionId=JPN（type=c/Country）。同名の WP17（type=r）は人口・GDP でも同値の重複コードなので使わない。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 7.604 t-CO2/人。"
+        notes: "一人当たりCO2 = eia-co2-jp ÷ 人口。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。日本の人口は総務省 人口推計（各年10月1日基準、当サイト収載は都道府県別）とは基準日・出所が異なる（2024年で差 0.04%）。国際比較の分母としての値である。countryRegionId=JPN（type=c/Country）。同名の WP17（type=r）は人口・GDP でも同値の重複コードなので使わない。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 7.604 t-CO2/人。2026-12 の EIA の更新で分母の人口・GDP（EU27・OECD は分子の集計値も）が公表されなくなったため 2024 年で終端（2027-01-01 retired、後継なし。CSV は継続配信）。"
         depends_on:
           - eia-co2-jp
       eia-co2-per-capita-cn:
@@ -5696,7 +5723,7 @@ sources:
         numerator_id: eia-co2-cn
         backfill_start: "1980-01-01"
         aggregation: derived
-        notes: "一人当たりCO2 = eia-co2-cn ÷ 人口。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。日本の人口は総務省 人口推計（各年10月1日基準、当サイト収載は都道府県別）とは基準日・出所が異なる（2024年で差 0.04%）。国際比較の分母としての値である。countryRegionId=CHN（type=c/Country）。同名の WP15（type=r）は人口・GDP でも同値の重複コードなので使わない。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 8.959 t-CO2/人。"
+        notes: "一人当たりCO2 = eia-co2-cn ÷ 人口。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。日本の人口は総務省 人口推計（各年10月1日基準、当サイト収載は都道府県別）とは基準日・出所が異なる（2024年で差 0.04%）。国際比較の分母としての値である。countryRegionId=CHN（type=c/Country）。同名の WP15（type=r）は人口・GDP でも同値の重複コードなので使わない。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 8.959 t-CO2/人。2026-12 の EIA の更新で分母の人口・GDP（EU27・OECD は分子の集計値も）が公表されなくなったため 2024 年で終端（2027-01-01 retired、後継なし。CSV は継続配信）。"
         depends_on:
           - eia-co2-cn
       eia-co2-per-capita-us:
@@ -5709,7 +5736,7 @@ sources:
         numerator_id: eia-co2-us
         backfill_start: "1980-01-01"
         aggregation: derived
-        notes: "一人当たりCO2 = eia-co2-us ÷ 人口。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。日本の人口は総務省 人口推計（各年10月1日基準、当サイト収載は都道府県別）とは基準日・出所が異なる（2024年で差 0.04%）。国際比較の分母としての値である。countryRegionId=USA（type=c/Country）。同名の WP27（type=r）は人口・GDP でも同値の重複コードなので使わない。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 14.084 t-CO2/人。"
+        notes: "一人当たりCO2 = eia-co2-us ÷ 人口。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。日本の人口は総務省 人口推計（各年10月1日基準、当サイト収載は都道府県別）とは基準日・出所が異なる（2024年で差 0.04%）。国際比較の分母としての値である。countryRegionId=USA（type=c/Country）。同名の WP27（type=r）は人口・GDP でも同値の重複コードなので使わない。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 14.084 t-CO2/人。2026-12 の EIA の更新で分母の人口・GDP（EU27・OECD は分子の集計値も）が公表されなくなったため 2024 年で終端（2027-01-01 retired、後継なし。CSV は継続配信）。"
         depends_on:
           - eia-co2-us
       eia-co2-per-capita-eu27:
@@ -5722,7 +5749,7 @@ sources:
         numerator_id: eia-co2-eu27
         backfill_start: "1980-01-01"
         aggregation: derived
-        notes: "一人当たりCO2 = eia-co2-eu27 ÷ 人口。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。日本の人口は総務省 人口推計（各年10月1日基準、当サイト収載は都道府県別）とは基準日・出所が異なる（2024年で差 0.04%）。国際比較の分母としての値である。countryRegionId=EU27（type=r/Region）。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 5.704 t-CO2/人。"
+        notes: "一人当たりCO2 = eia-co2-eu27 ÷ 人口。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。日本の人口は総務省 人口推計（各年10月1日基準、当サイト収載は都道府県別）とは基準日・出所が異なる（2024年で差 0.04%）。国際比較の分母としての値である。countryRegionId=EU27（type=r/Region）。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 5.704 t-CO2/人。2026-12 の EIA の更新で分母の人口・GDP（EU27・OECD は分子の集計値も）が公表されなくなったため 2024 年で終端（2027-01-01 retired、後継なし。CSV は継続配信）。"
         depends_on:
           - eia-co2-eu27
       eia-co2-per-capita-oecd:
@@ -5735,7 +5762,7 @@ sources:
         numerator_id: eia-co2-oecd
         backfill_start: "1980-01-01"
         aggregation: derived
-        notes: "一人当たりCO2 = eia-co2-oecd ÷ 人口。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。日本の人口は総務省 人口推計（各年10月1日基準、当サイト収載は都道府県別）とは基準日・出所が異なる（2024年で差 0.04%）。国際比較の分母としての値である。countryRegionId=OECD（type=r/Region）。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 8.127 t-CO2/人。"
+        notes: "一人当たりCO2 = eia-co2-oecd ÷ 人口。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。日本の人口は総務省 人口推計（各年10月1日基準、当サイト収載は都道府県別）とは基準日・出所が異なる（2024年で差 0.04%）。国際比較の分母としての値である。countryRegionId=OECD（type=r/Region）。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 8.127 t-CO2/人。2026-12 の EIA の更新で分母の人口・GDP（EU27・OECD は分子の集計値も）が公表されなくなったため 2024 年で終端（2027-01-01 retired、後継なし。CSV は継続配信）。"
         depends_on:
           - eia-co2-oecd
       # --- 派生 6 系列: GDP 当たり CO2（分母 = 実質GDP productId 4701 / BDOLPPP）---
@@ -5752,7 +5779,7 @@ sources:
         numerator_id: eia-co2-world
         backfill_start: "1980-01-01"
         aggregation: derived
-        notes: "GDP当たりCO2 = eia-co2-world ÷ 実質GDP。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。電力部門の排出強度（ember-co2-intensity-*、gCO2e/kWh）とは分子・分母とも異なる別概念。countryRegionId=WORL（type=r/Region）。基準年は unit 文字列 BDOLPPP に含まれないため、取得時に基準年カナリア（USA の基準年で実質=名目が成立するか）を検証している。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 255.4 t-CO2/百万2015年PPPドル。"
+        notes: "GDP当たりCO2 = eia-co2-world ÷ 実質GDP。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。電力部門の排出強度（ember-co2-intensity-*、gCO2e/kWh）とは分子・分母とも異なる別概念。countryRegionId=WORL（type=r/Region）。基準年は unit 文字列 BDOLPPP に含まれないため、取得時に基準年カナリア（USA の基準年で実質=名目が成立するか）を検証している。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 255.4 t-CO2/百万2015年PPPドル。2026-12 の EIA の更新で分母の人口・GDP（EU27・OECD は分子の集計値も）が公表されなくなったため 2024 年で終端（2027-01-01 retired、後継なし。CSV は継続配信）。"
         depends_on:
           - eia-co2-world
       eia-co2-per-gdp-jp:
@@ -5765,7 +5792,7 @@ sources:
         numerator_id: eia-co2-jp
         backfill_start: "1980-01-01"
         aggregation: derived
-        notes: "GDP当たりCO2 = eia-co2-jp ÷ 実質GDP。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。電力部門の排出強度（ember-co2-intensity-*、gCO2e/kWh）とは分子・分母とも異なる別概念。countryRegionId=JPN（type=c/Country）。同名の WP17（type=r）は人口・GDP でも同値の重複コードなので使わない。基準年は unit 文字列 BDOLPPP に含まれないため、取得時に基準年カナリア（USA の基準年で実質=名目が成立するか）を検証している。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 177.2 t-CO2/百万2015年PPPドル。"
+        notes: "GDP当たりCO2 = eia-co2-jp ÷ 実質GDP。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。電力部門の排出強度（ember-co2-intensity-*、gCO2e/kWh）とは分子・分母とも異なる別概念。countryRegionId=JPN（type=c/Country）。同名の WP17（type=r）は人口・GDP でも同値の重複コードなので使わない。基準年は unit 文字列 BDOLPPP に含まれないため、取得時に基準年カナリア（USA の基準年で実質=名目が成立するか）を検証している。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 177.2 t-CO2/百万2015年PPPドル。2026-12 の EIA の更新で分母の人口・GDP（EU27・OECD は分子の集計値も）が公表されなくなったため 2024 年で終端（2027-01-01 retired、後継なし。CSV は継続配信）。"
         depends_on:
           - eia-co2-jp
       eia-co2-per-gdp-cn:
@@ -5778,7 +5805,7 @@ sources:
         numerator_id: eia-co2-cn
         backfill_start: "1980-01-01"
         aggregation: derived
-        notes: "GDP当たりCO2 = eia-co2-cn ÷ 実質GDP。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。電力部門の排出強度（ember-co2-intensity-*、gCO2e/kWh）とは分子・分母とも異なる別概念。countryRegionId=CHN（type=c/Country）。同名の WP15（type=r）は人口・GDP でも同値の重複コードなので使わない。基準年は unit 文字列 BDOLPPP に含まれないため、取得時に基準年カナリア（USA の基準年で実質=名目が成立するか）を検証している。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 434.6 t-CO2/百万2015年PPPドル。"
+        notes: "GDP当たりCO2 = eia-co2-cn ÷ 実質GDP。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。電力部門の排出強度（ember-co2-intensity-*、gCO2e/kWh）とは分子・分母とも異なる別概念。countryRegionId=CHN（type=c/Country）。同名の WP15（type=r）は人口・GDP でも同値の重複コードなので使わない。基準年は unit 文字列 BDOLPPP に含まれないため、取得時に基準年カナリア（USA の基準年で実質=名目が成立するか）を検証している。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 434.6 t-CO2/百万2015年PPPドル。2026-12 の EIA の更新で分母の人口・GDP（EU27・OECD は分子の集計値も）が公表されなくなったため 2024 年で終端（2027-01-01 retired、後継なし。CSV は継続配信）。"
         depends_on:
           - eia-co2-cn
       eia-co2-per-gdp-us:
@@ -5791,7 +5818,7 @@ sources:
         numerator_id: eia-co2-us
         backfill_start: "1980-01-01"
         aggregation: derived
-        notes: "GDP当たりCO2 = eia-co2-us ÷ 実質GDP。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。電力部門の排出強度（ember-co2-intensity-*、gCO2e/kWh）とは分子・分母とも異なる別概念。countryRegionId=USA（type=c/Country）。同名の WP27（type=r）は人口・GDP でも同値の重複コードなので使わない。基準年は unit 文字列 BDOLPPP に含まれないため、取得時に基準年カナリア（USA の基準年で実質=名目が成立するか）を検証している。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 210.4 t-CO2/百万2015年PPPドル。"
+        notes: "GDP当たりCO2 = eia-co2-us ÷ 実質GDP。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。電力部門の排出強度（ember-co2-intensity-*、gCO2e/kWh）とは分子・分母とも異なる別概念。countryRegionId=USA（type=c/Country）。同名の WP27（type=r）は人口・GDP でも同値の重複コードなので使わない。基準年は unit 文字列 BDOLPPP に含まれないため、取得時に基準年カナリア（USA の基準年で実質=名目が成立するか）を検証している。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 210.4 t-CO2/百万2015年PPPドル。2026-12 の EIA の更新で分母の人口・GDP（EU27・OECD は分子の集計値も）が公表されなくなったため 2024 年で終端（2027-01-01 retired、後継なし。CSV は継続配信）。"
         depends_on:
           - eia-co2-us
       eia-co2-per-gdp-eu27:
@@ -5804,7 +5831,7 @@ sources:
         numerator_id: eia-co2-eu27
         backfill_start: "1980-01-01"
         aggregation: derived
-        notes: "GDP当たりCO2 = eia-co2-eu27 ÷ 実質GDP。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。電力部門の排出強度（ember-co2-intensity-*、gCO2e/kWh）とは分子・分母とも異なる別概念。countryRegionId=EU27（type=r/Region）。基準年は unit 文字列 BDOLPPP に含まれないため、取得時に基準年カナリア（USA の基準年で実質=名目が成立するか）を検証している。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 124.2 t-CO2/百万2015年PPPドル。"
+        notes: "GDP当たりCO2 = eia-co2-eu27 ÷ 実質GDP。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。電力部門の排出強度（ember-co2-intensity-*、gCO2e/kWh）とは分子・分母とも異なる別概念。countryRegionId=EU27（type=r/Region）。基準年は unit 文字列 BDOLPPP に含まれないため、取得時に基準年カナリア（USA の基準年で実質=名目が成立するか）を検証している。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 124.2 t-CO2/百万2015年PPPドル。2026-12 の EIA の更新で分母の人口・GDP（EU27・OECD は分子の集計値も）が公表されなくなったため 2024 年で終端（2027-01-01 retired、後継なし。CSV は継続配信）。"
         depends_on:
           - eia-co2-eu27
       eia-co2-per-gdp-oecd:
@@ -5817,7 +5844,7 @@ sources:
         numerator_id: eia-co2-oecd
         backfill_start: "1980-01-01"
         aggregation: derived
-        notes: "GDP当たりCO2 = eia-co2-oecd ÷ 実質GDP。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。電力部門の排出強度（ember-co2-intensity-*、gCO2e/kWh）とは分子・分母とも異なる別概念。countryRegionId=OECD（type=r/Region）。基準年は unit 文字列 BDOLPPP に含まれないため、取得時に基準年カナリア（USA の基準年で実質=名目が成立するか）を検証している。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 173.5 t-CO2/百万2015年PPPドル。"
+        notes: "GDP当たりCO2 = eia-co2-oecd ÷ 実質GDP。分子は EIA 国際CO2（暦年・エネルギー起源のみ）、分母は EIA 提供の人口（productId 4702、千人）または実質GDP（productId 4701、2015年基準・購買力平価PPPドル、履歴値の出所は Oxford Economics）。EIA 自身のエネルギー原単位算出と同一の分母を用いる。電力部門の排出強度（ember-co2-intensity-*、gCO2e/kWh）とは分子・分母とも異なる別概念。countryRegionId=OECD（type=r/Region）。基準年は unit 文字列 BDOLPPP に含まれないため、取得時に基準年カナリア（USA の基準年で実質=名目が成立するか）を検証している。分母（人口・GDP）は系列化していない（生値は data/raw/eia_intl/ の生レスに残る）。2024年実測 = 173.5 t-CO2/百万2015年PPPドル。2026-12 の EIA の更新で分母の人口・GDP（EU27・OECD は分子の集計値も）が公表されなくなったため 2024 年で終端（2027-01-01 retired、後継なし。CSV は継続配信）。"
         depends_on:
           - eia-co2-oecd
 
