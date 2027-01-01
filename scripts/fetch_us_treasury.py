@@ -6,6 +6,8 @@
         interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-{YYYY}.csv
     （URL は docs/source_map.yaml の base_url / url_template。2026-12-02 に旧 URL
       daily-treasury-rates.csv/{YYYY}/all?type=… が 404 になり、年ごとのアーカイブに移った）
+    定時の取得（引数なし）は当年の CSV を読む。1 月は前年も読む（2027-01-01: 年が替わった直後は
+      当年の CSV がまだ無く 404 になり、当年だけだと exit 1。前年の最後の数日〈12/31 など〉も拾える）。
 
     CSV 構造（UTF-8）:
         行 1: 列ヘッダ "Date,1 Mo,1.5 Month,2 Mo,3 Mo,4 Mo,6 Mo,1 Yr,2 Yr,3 Yr,5 Yr,7 Yr,10 Yr,20 Yr,30 Yr"
@@ -62,6 +64,17 @@ def load_source_map() -> dict:
     path = ROOT / "docs" / "source_map.yaml"
     with path.open("r", encoding="utf-8") as f:
         return yaml.safe_load(f)
+
+
+def daily_years(now_jst: datetime) -> list[int]:
+    """定時の取得で読む年。1 月は前年も読む。
+
+    年が替わった直後は当年の CSV がまだ無い（404。最初の営業日のあとに出る）。当年だけを読むと
+    1/1 の nightly が「no data fetched」で exit 1 になり、12 月最後の取得のあとに出た前年の
+    最後の数日（2026-12-31 など）も取り逃す（2027-01-01）。重なる日付は後勝ちで dedup される。
+    """
+    y = now_jst.year
+    return [y - 1, y] if now_jst.month == 1 else [y]
 
 
 def build_url(source_cfg: dict, year: int) -> str:
@@ -139,7 +152,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--year", type=int, default=None,
-        help="単一年を取得（省略時は当年のみ）",
+        help="単一年を取得（省略時は当年。1 月は前年も）",
     )
     parser.add_argument(
         "--series", type=str, default=None,
@@ -179,7 +192,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.year:
         years = [args.year]
     else:
-        years = [current_year]
+        years = daily_years(now_jst)
 
     all_dfs: list[pd.DataFrame] = []
     for y in years:
