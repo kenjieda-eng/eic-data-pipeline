@@ -5388,3 +5388,4 @@ date,indicator_id,region,value,source_url
 2026-12-30,jepx-spread-top4-tokyo,tokyo,28.494999999999997,https://www.jepx.jp/_download.php?dir=spot_summary&file=spot_summary_2026.csv
 2026-12-31,jepx-spread-top4-tokyo,tokyo,8.532500000000002,https://www.jepx.jp/_download.php?dir=spot_summary&file=spot_summary_2026.csv
 2027-01-01,jepx-spread-top4-tokyo,tokyo,20.450000000000003,https://www.jepx.jp/_download.php?dir=spot_summary&file=spot_summary_2026.csv
+2027-01-02,jepx-spread-top4-tokyo,tokyo,15.315000000000001,https://www.jepx.jp/_download.php?dir=spot_summary&file=spot_summary_2026.csv
