@@ -19,6 +19,11 @@ EIA International Energy Statistics から国際 CO2 排出量 9 系列を取得
           分母は EIA の人口（activityId 33 / productId 4702 / THP）と
           実質 GDP（activityId 34 / productId 4701 / BDOLPPP）。
           ★ 分母自体は系列化しない（materialize しない）。生値は data/raw の生レスに残る。
+    ★ 2027-01-01: EIA が 2026-12 の更新で、地域集計の EU27・OECD と人口（activityId 33）・
+      GDP（activityId 34）を公表しなくなった（API は 0 行を返し、12/19 から毎晩ゲート c・d・f で exit 1）。
+      source_map の retired 宣言で 14 系列（EU27・OECD の CO2 と派生 12）を 2024 年で終端にした。
+      retired の系列は取得も検証もしない。いま取るのは 7 系列（①は 4 地域 × 4008、②は JPN × 3）で、
+      派生が 0 本のときは ③④（分母）とゲート f（基準年カナリア）も飛ばす。
 
 方式:
     GET https://api.eia.gov/v2/international/data/
@@ -138,6 +143,7 @@ PAGE_SIZE = 5000
 SUM_TOLERANCE = 0.05
 
 # 行数下限（2026-08-14 実測: JPN/CHN/EU27 = 45 点、USA/WORL/OECD = 76 点）
+# 2027-01-01: EU27・OECD は retired。check_gates は取得する系列（active_ids）の下限だけを見る。
 MIN_ROWS = {
     "eia-co2-jp": 40,
     "eia-co2-cn": 40,
@@ -345,6 +351,7 @@ def check_gates(
     unknown: list[str],
     unit_filter: str,
     requested_country_ids: set[str],
+    active_ids: set[str] | None = None,
 ) -> list[str]:
     """
     ハード検証ゲート a / b / c。破れた項目の説明文リストを返す（空なら合格）。
@@ -370,6 +377,8 @@ def check_gates(
 
     # --- ゲート c: 行数下限と正値 -----------------------------------------
     for ind_id, floor in MIN_ROWS.items():
+        if active_ids is not None and ind_id not in active_ids:
+            continue  # retired（取得しない系列）は下限を見ない。2027-01-01
         n = len(series.get(ind_id, []))
         if n < floor:
             problems.append(f"[c] {ind_id}: 行数 {n} < 下限 {floor}")
@@ -648,6 +657,11 @@ def main(argv: list[str] | None = None) -> int:
     source_cfg = cfg["sources"][SOURCE_KEY]
     indicators = source_cfg["indicators"]
     indicator_ids = list(source_cfg["indicator_ids"])
+    # 2027-01-01: source_map の retired 宣言（D-020 §9.6）の系列は取得も検証もしない。
+    #   EIA が 2026-12 の更新で EU27・OECD の集計値と人口・GDP を外したため、14 系列を終端にした。
+    #   終端の CSV（〜2024）は書き換えずに残る（catalog は status: retired で配信を続ける）。
+    retired_ids = set((source_cfg.get("retired") or {}).keys())
+    indicator_ids = [i for i in indicator_ids if i not in retired_ids]
 
     raw_dir = ROOT / "data" / "raw" / "eia_intl"
     processed_dir = ROOT / "data" / "processed" / "international"
@@ -713,7 +727,7 @@ def main(argv: list[str] | None = None) -> int:
         #   activityId 33 / 34 には productId 47（Energy intensity）が同居しており、
         #   activityId 単独では「エネルギー原単位」を人口・GDP として取り込んでしまう。
         denom_rows: dict[str, list[dict]] = {}
-        for denom_key in ("population", "gdp"):
+        for denom_key in (("population", "gdp") if derived_ids else ()):  # 派生が 0 本なら分母は取らない
             dc = denom_cfgs[denom_key]
             denom_rows[denom_key] = fetch_all(
                 api_base, api_key,
@@ -735,21 +749,24 @@ def main(argv: list[str] | None = None) -> int:
     series, unknown = rows_to_series(rows, indicators, co2_ids)
     requested_country_ids = {str(indicators[i]["country_region_id"]) for i in co2_ids}
 
-    problems = check_gates(rows, series, unknown, unit_filter, requested_country_ids)
+    problems = check_gates(
+        rows, series, unknown, unit_filter, requested_country_ids, active_ids=set(co2_ids)
+    )
 
     # --- 派生側: 分母のゲート a / b / c → 基準年カナリア f → 計算（ゲート d / e）---
     denom_country_set = set(denom_country_ids)
     denom_maps: dict[str, dict[str, dict[str, float]]] = {}
-    for denom_key in ("population", "gdp"):
+    for denom_key in (("population", "gdp") if derived_ids else ()):
         dm = denominator_rows_to_map(denom_rows[denom_key], denom_country_set)
         denom_maps[denom_key] = dm
         problems += check_denominator_gates(
             denom_key, denom_rows[denom_key], denom_cfgs[denom_key],
             dm, denom_country_set, derived_min_rows,
         )
-    problems += check_gdp_base_year_canary(
-        denom_maps["gdp"], derived_cfg["gdp_base_year_canary"]
-    )
+    if derived_ids:  # 派生が 0 本なら基準年カナリア（ゲート f）も見ない
+        problems += check_gdp_base_year_canary(
+            denom_maps["gdp"], derived_cfg["gdp_base_year_canary"]
+        )
 
     derived_series, derived_problems = build_derived_series(
         indicators, derived_ids, series, denom_maps,
