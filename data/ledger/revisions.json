@@ -2,6 +2,197 @@
   "schema": 1,
   "days": [
     {
+      "date": "2027-01-02",
+      "base": "7fb6914",
+      "head": null,
+      "summary": {
+        "series_revised": 6,
+        "points_revised": 35,
+        "max_rel_change": 0.019423
+      },
+      "series": [
+        {
+          "id": "eia-co2-cn",
+          "source": "eia-intl",
+          "source_version": null,
+          "revised_count": 8,
+          "added": 1,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2017-01-01",
+            "2024-01-01"
+          ],
+          "max_rel_change": 0.019423,
+          "max_abs_change": 202.151658,
+          "worst": {
+            "date": "2017-01-01",
+            "old": 10408.110845302,
+            "new": 10205.959187133
+          },
+          "revised_dates": [
+            "2017-01-01",
+            "2018-01-01",
+            "2019-01-01",
+            "2020-01-01",
+            "2021-01-01",
+            "2022-01-01",
+            "2023-01-01",
+            "2024-01-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "eia-co2-jp-gas",
+          "source": "eia-intl",
+          "source_version": null,
+          "revised_count": 2,
+          "added": 1,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2023-01-01",
+            "2024-01-01"
+          ],
+          "max_rel_change": 0.008638,
+          "max_abs_change": 1.658216,
+          "worst": {
+            "date": "2024-01-01",
+            "old": 191.972980847,
+            "new": 190.314765279
+          },
+          "revised_dates": [
+            "2023-01-01",
+            "2024-01-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "eia-co2-world",
+          "source": "eia-intl",
+          "source_version": null,
+          "revised_count": 8,
+          "added": 1,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2017-01-01",
+            "2024-01-01"
+          ],
+          "max_rel_change": 0.006438,
+          "max_abs_change": 225.690734,
+          "worst": {
+            "date": "2017-01-01",
+            "old": 35055.480948823,
+            "new": 34829.790214796
+          },
+          "revised_dates": [
+            "2017-01-01",
+            "2018-01-01",
+            "2019-01-01",
+            "2020-01-01",
+            "2021-01-01",
+            "2022-01-01",
+            "2023-01-01",
+            "2024-01-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "eia-co2-jp-oil",
+          "source": "eia-intl",
+          "source_version": null,
+          "revised_count": 7,
+          "added": 1,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2017-01-01",
+            "2024-01-01"
+          ],
+          "max_rel_change": 0.005153,
+          "max_abs_change": 1.99237,
+          "worst": {
+            "date": "2024-01-01",
+            "old": 386.60844,
+            "new": 388.60081
+          },
+          "revised_dates": [
+            "2017-01-01",
+            "2019-01-01",
+            "2020-01-01",
+            "2021-01-01",
+            "2022-01-01",
+            "2023-01-01",
+            "2024-01-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "eia-co2-jp",
+          "source": "eia-intl",
+          "source_version": null,
+          "revised_count": 7,
+          "added": 1,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2017-01-01",
+            "2024-01-01"
+          ],
+          "max_rel_change": 0.003055,
+          "max_abs_change": 2.942147,
+          "worst": {
+            "date": "2023-01-01",
+            "old": 963.162227449,
+            "new": 966.104374563
+          },
+          "revised_dates": [
+            "2017-01-01",
+            "2019-01-01",
+            "2020-01-01",
+            "2021-01-01",
+            "2022-01-01",
+            "2023-01-01",
+            "2024-01-01"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "eia-co2-us",
+          "source": "eia-intl",
+          "source_version": null,
+          "revised_count": 3,
+          "added": 1,
+          "filled": 0,
+          "removed": 0,
+          "dropped": 0,
+          "range": [
+            "2017-01-01",
+            "2024-01-01"
+          ],
+          "max_rel_change": 0.002226,
+          "max_abs_change": 11.42289,
+          "worst": {
+            "date": "2017-01-01",
+            "old": 5131.529178,
+            "new": 5120.106288
+          },
+          "revised_dates": [
+            "2017-01-01",
+            "2018-01-01",
+            "2024-01-01"
+          ],
+          "truncated": false
+        }
+      ]
+    },
+    {
       "date": "2026-12-28",
       "base": "91ff33d",
       "head": null,
@@ -13032,8 +13223,8 @@
       ]
     }
   ],
-  "generated_at": "2027-01-01T12:55:56+09:00",
-  "last_checked": "2027-01-01",
+  "generated_at": "2027-01-02T12:36:14+09:00",
+  "last_checked": "2027-01-02",
   "retention_days": 400,
   "max_dates_per_series": 500
 }

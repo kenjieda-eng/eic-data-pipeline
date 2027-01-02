@@ -67,11 +67,12 @@ date,indicator_id,region,value,source_url
 2014-01-01,eia-co2-us,us,5414.028471,https://www.eia.gov/international/data/world
 2015-01-01,eia-co2-us,us,5262.200304,https://www.eia.gov/international/data/world
 2016-01-01,eia-co2-us,us,5169.044195,https://www.eia.gov/international/data/world
-2017-01-01,eia-co2-us,us,5131.529178,https://www.eia.gov/international/data/world
-2018-01-01,eia-co2-us,us,5277.882471,https://www.eia.gov/international/data/world
+2017-01-01,eia-co2-us,us,5120.106288,https://www.eia.gov/international/data/world
+2018-01-01,eia-co2-us,us,5266.786125,https://www.eia.gov/international/data/world
 2019-01-01,eia-co2-us,us,5136.040343,https://www.eia.gov/international/data/world
 2020-01-01,eia-co2-us,us,4574.271705,https://www.eia.gov/international/data/world
 2021-01-01,eia-co2-us,us,4893.881605,https://www.eia.gov/international/data/world
 2022-01-01,eia-co2-us,us,4937.754949,https://www.eia.gov/international/data/world
 2023-01-01,eia-co2-us,us,4791.14696,https://www.eia.gov/international/data/world
-2024-01-01,eia-co2-us,us,4782.27092,https://www.eia.gov/international/data/world
+2024-01-01,eia-co2-us,us,4782.278268,https://www.eia.gov/international/data/world
+2025-01-01,eia-co2-us,us,4910.246703,https://www.eia.gov/international/data/world

@@ -42,5 +42,6 @@ date,indicator_id,region,value,source_url
 2020-01-01,eia-co2-jp-gas,jp,224.536378185,https://www.eia.gov/international/data/world
 2021-01-01,eia-co2-jp-gas,jp,203.025396529,https://www.eia.gov/international/data/world
 2022-01-01,eia-co2-jp-gas,jp,199.663945505,https://www.eia.gov/international/data/world
-2023-01-01,eia-co2-jp-gas,jp,193.656066289,https://www.eia.gov/international/data/world
-2024-01-01,eia-co2-jp-gas,jp,191.972980847,https://www.eia.gov/international/data/world
+2023-01-01,eia-co2-jp-gas,jp,195.103253403,https://www.eia.gov/international/data/world
+2024-01-01,eia-co2-jp-gas,jp,190.314765279,https://www.eia.gov/international/data/world
+2025-01-01,eia-co2-jp-gas,jp,189.697094351,https://www.eia.gov/international/data/world

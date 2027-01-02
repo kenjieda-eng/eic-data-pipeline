@@ -44,3 +44,4 @@ date,indicator_id,region,value,source_url
 2022-01-01,eia-co2-jp-coal,jp,408.66122584151196,https://www.eia.gov/international/data/world
 2023-01-01,eia-co2-jp-coal,jp,367.1444211596692,https://www.eia.gov/international/data/world
 2024-01-01,eia-co2-jp-coal,jp,362.395218368943,https://www.eia.gov/international/data/world
+2025-01-01,eia-co2-jp-coal,jp,366.51759733289816,https://www.eia.gov/international/data/world

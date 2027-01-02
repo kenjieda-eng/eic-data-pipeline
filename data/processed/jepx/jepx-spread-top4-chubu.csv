@@ -5389,3 +5389,4 @@ date,indicator_id,region,value,source_url
 2026-12-31,jepx-spread-top4-chubu,chubu,6.517500000000002,https://www.jepx.jp/_download.php?dir=spot_summary&file=spot_summary_2026.csv
 2027-01-01,jepx-spread-top4-chubu,chubu,18.935000000000002,https://www.jepx.jp/_download.php?dir=spot_summary&file=spot_summary_2026.csv
 2027-01-02,jepx-spread-top4-chubu,chubu,13.837500000000002,https://www.jepx.jp/_download.php?dir=spot_summary&file=spot_summary_2026.csv
+2027-01-03,jepx-spread-top4-chubu,chubu,14.7425,https://www.jepx.jp/_download.php?dir=spot_summary&file=spot_summary_2026.csv
